@@ -142,3 +142,56 @@ header{font-size:clamp(11px,3.4vh,16px)}
 #panel .chapters button[data-act=start6],#panel .chapters button[data-act=start7]{background:linear-gradient(#89452d,#471a2d);border-color:#ffb369}
 @media(max-width:550px){#panel .chapters button{padding:2px 10px}}
 @media(max-width:360px){#panel .chapters button .pic{display:none}}
+
+.playing.storm #sky{background:radial-gradient(ellipse at 32% 18%,#4876ac,transparent 66%),linear-gradient(150deg,#222860,#130e38);filter:none}
+.storm #sky:after{display:none}
+.storm #sparks i{background:#c6eaff;box-shadow:0 0 10px 3px #56bfff}
+#panel .chapters button[data-act=start8],#panel .chapters button[data-act=start9]{background:linear-gradient(#5455aa,#211d5b);border-color:#ffde8a}
+.bindings{display:grid;grid-template-columns:auto auto;gap:.55em;text-align:left;padding:14px 18px;background:#001f2977;border-radius:15px;font-size:14px}
+.bindings b{text-align:right;color:#ffe197}
+.padnote{font-size:14px}
+#mobile.mirror{flex-direction:row-reverse}
+#mobile[data-size=compact]{--scale:.86}
+#mobile[data-size=normal]{--scale:1}
+#mobile[data-size=large]{--scale:1.12}
+#pad,#buttons button{touch-action:none;-webkit-touch-callout:none}
+#pad i,#buttons>* *{pointer-events:none}
+#pad{background:radial-gradient(#215365cc,#051e30ee);border:2px solid #abfbeb99;box-shadow:inset 0 0 0 4px #07232eaa,0 5px 0 #020d1da6}
+#knob{background:radial-gradient(circle at 40% 20%,#a4ffee,#2aaba8 60%,#0c676f);box-shadow:0 4px 0 #083844,0 7px 10px #00161f88;outline:2px solid #a3ffe1;transition:transform .052s ease-out}
+#pad[data-dir="0"] i:nth-child(2),#pad[data-dir="1"] i:nth-child(3),#pad[data-dir="2"] i:nth-child(4),#pad[data-dir="3"] i:first-child{color:#ffdf51;text-shadow:0 0 10px #ffd450}
+.digital #knob{display:none}
+.digital #pad{border-radius:24%;background:#092a4090;border-color:#83e5f46b}
+.digital #pad i{inset:3% 34%;border-radius:18%;background:linear-gradient(#468a95,#245566 32%,transparent 33%);padding-top:6%;font-weight:bold}
+.digital #pad:after{content:"";position:absolute;inset:36%;border-radius:24%;background:#143245;box-shadow:inset 0 2px 8px #041523}
+#buttons button{transition:transform .06s,filter .08s;min-width:44px;min-height:44px}
+#buttons button.pressed,#buttons button:active{transform:scale(.9);filter:brightness(1.32)}
+#plant.waiting{background:linear-gradient(#dab878,#78624a);box-shadow:0 4px 0 #38252d}
+#buttons button .pic{scale:min(1.1, var(--scale))}
+#roll{background:linear-gradient(#22898f,#10455e);border-color:#abffed}
+#roll svg{width:55%;height:55%}
+#buttons #ice{top:auto}
+@media(pointer:coarse),(max-width:760px){
+#mobile{--unit:min(calc(36vw * var(--scale)),calc(24dvh * var(--scale)),188px);padding:0 max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));margin-bottom:env(safe-area-inset-bottom)}
+#buttons{width:calc(var(--unit)*1.22);height:calc(var(--unit)*1.1);display:block}
+#buttons button{position:absolute;margin:0}
+#buttons #plant{right:0;top:16%;width:calc(var(--unit)*.76);height:calc(var(--unit)*.76)}
+#buttons #roll,#buttons #ice{left:0;width:calc(var(--unit)*.51);height:calc(var(--unit)*.51)}
+#buttons #roll{bottom:0}
+#buttons #ice{top:0}
+.mirror #buttons{transform:scaleX(-1)}
+.mirror #buttons button>*{transform:scaleX(-1)}
+header .round{width:40px;height:40px;flex:none}
+header .actions{gap:5px}
+}
+@media(orientation:landscape) and (pointer:coarse),(orientation:landscape) and (max-width:760px){
+#game{--max:65vw;--hud:46px}
+#mobile{--unit:min(calc(13.9vw * var(--scale)),calc(33dvh * var(--scale)));padding:0 max(1vw,env(safe-area-inset-left),env(safe-area-inset-right));margin:0;bottom:max(7%,env(safe-area-inset-bottom))}
+#buttons{width:var(--unit);height:min(86dvh,calc(var(--unit)*2.22));margin:0;pointer-events:none}
+#buttons button{pointer-events:auto}
+#buttons #roll,#buttons #ice{left:14%;width:calc(var(--unit)*.58);height:calc(var(--unit)*.58)}
+#buttons #plant{right:5%;top:auto;bottom:0;width:calc(var(--unit)*.83);height:calc(var(--unit)*.83)}
+#buttons #roll{bottom:42%}
+#buttons #ice{top:auto;bottom:72%}
+#stage{width:min(var(--max),calc((100dvh - var(--hud) - 12px)*1.4),calc(68vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right))))}
+}
+@media(max-width:375px) and (orientation:portrait){#game{gap:2vh}header .round{width:35px;height:35px}.actions{font-size:10px}#mission{font-size:11px}}

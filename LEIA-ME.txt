@@ -1,5 +1,5 @@
-BOMBAS & PORTAIS   |   v0.4.0
-Campanha solo com oito fases
+BOMBAS & PORTAIS   |   v0.5.0
+Campanha solo com dez fases
 
 COMO ABRIR
 Extraia todo o ZIP para uma pasta. Abra index.html no navegador.
@@ -7,9 +7,21 @@ O jogo funciona offline. Não precisa instalar programas nem usar um servidor.
 Para hospedar, mantenha index.html na raiz, junto das pastas assets, audio, css e js.
 
 CONTROLES
-Use WASD ou as setas para andar. Aperte Espaço para colocar uma bomba.
-Shift faz Pipo rolar por até duas casas. A habilidade recarrega em três segundos.
-Esc ou P pausa. No celular, arraste o direcional e use os dois botões à direita.
+No teclado, use as setas ou WASD. Espaço ou J coloca a bomba, Shift ou K faz
+Pipo rolar e E ou L usa o especial da fase. Esc ou P pausa. Para virar na
+próxima abertura, mantenha a direção atual e aperte a da curva antes de chegar.
+A rolagem avança até duas casas e recarrega em três segundos.
+
+No celular, toque no direcional para dar um passo ou segure para continuar.
+Use o outro polegar para colocar bombas, rolar ou ativar o especial sem parar
+de andar. No menu principal, toque no ícone de controle no alto da tela. Na
+pausa, abra Controles. Escolha analógico ou cruz, tamanho compacto, normal
+ou grande e o lado do direcional. O navegador salva as preferências.
+
+Se o navegador reconhecer um controle de mapeamento padrão, pressione um botão
+para ativá-lo. Mova com o analógico esquerdo ou a cruz. A confirma e coloca a
+bomba, B volta ou rola, X usa o especial e Start pausa ou continua. No seletor
+de amuleto use esquerda e direita, depois desça até Começar.
 O menu de som permite ligar ou desligar música e efeitos separadamente.
 
 BOSQUE DOS ESTOPINS
@@ -58,6 +70,17 @@ Quando ele estiver com metade da vida, apague com explosões as duas fornalhas
 que se acenderão nas laterais. Volte a atingir as partes douradas até derrotá-lo
 e entre no portal. Use os atalhos roxos para trocar de lado mais rápido.
 
+TORRES DO CÉU
+Abra Escolher fase e entre direto na fase 9. Use o pulso na linha ou coluna
+das torres para acender as três. Ele não causa dano a Pipo e paralisa as
+nuvens por dois segundos e meio. Aguarde três segundos para recarregar.
+Use bombas comuns para quebrar as caixas que bloqueiam a eletricidade.
+
+REI TROVÃO
+Um pulso na torre indicada pela seta derruba o escudo do Rei. Acerte-o com
+uma explosão. O escudo volta e a outra torre recebe a seta. Após três golpes
+o portal se abre. Enquanto isso, saia das casas marcadas antes do raio cair.
+
 AMULETOS
 Com 2, 4 e 6 estrelas, você libera uma bomba extra, mais alcance e um escudo
 que absorve um golpe, respectivamente. Escolha um amuleto antes de iniciar
@@ -67,7 +90,7 @@ BÔNUS E ESTRELAS
 Corações restauram vida, o ícone azul dá outra bomba simultânea e o laranja
 aumenta o alcance. A explosão também pode acender outra bomba.
 Cada fase dá uma estrela pela vitória, outra por eliminar todos os inimigos
-e outra por terminar sem sofrer dano. Tente conseguir as vinte e quatro.
+e outra por terminar sem sofrer dano. Tente conseguir as trinta.
 
 PROGRESSO
 O navegador guarda as fases liberadas, as melhores pontuações em estrelas, os tempos
@@ -75,7 +98,7 @@ e as preferências de áudio quando permite armazenamento local. Para continuar,
 o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
 andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
 progressos independentes. Se o navegador encontrar os dados anteriores da
-versão 0.3.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+versão 0.4.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
 os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
 uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
 

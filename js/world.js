@@ -8,19 +8,20 @@ class World {
     this.mobs=[];this.items=[];this.pads=[];this.bombs=[];this.fire=[];this.hits=[];
     this.discs=[];this.lit=0;
     this.cold=id===4||id===5;this.water=[];this.frost=null;this.recharge=0;this.rescued=0;
-    this.forge=id>=6;this.belts=new Map();this.furnaces=[];this.vents=[];this.out=0;
-    this.boss=id%2===1?{hp:id===3||id===7?4:3,weak:5,shield:id===3||id===5,flash:0,delay:4.5,warning:0,active:0,areas:[],cycle:0}:null;
+    this.storm=id===8||id===9;this.towers=[];this.arc=null;this.forge=id===6||id===7;this.belts=new Map();this.furnaces=[];this.vents=[];this.out=0;
+    this.boss=id%2===1?{hp:id===3||id===7?4:3,weak:5,shield:id===3||id===5||id===9,flash:0,delay:4.5,warning:0,active:0,areas:[],cycle:0}:null;
     this.grid.forEach((row,y)=>row.forEach((c,x)=>{
       if(c==='>'||c==='<')this.belts.set(keyOf(x,y),{x,y,dx:c==='>'?1:-1});
+      if(c==='T')this.towers.push({x,y,on:false});
       if(c==='F')this.furnaces.push({x,y,off:false});
       if(c==='v')this.vents.push({x,y,offset:this.vents.length*1.2,heat:0});
-      if('msaqwj'.includes(c))this.mobs.push({x,y,face:x>6?2:0,type:c,wait:.7,phase:(x+y*3)*.17,wind:0,rush:0,rest:0,frozen:0});
+      if('msaqwjn'.includes(c))this.mobs.push({x,y,face:x>6?2:0,type:c,wait:.7,phase:(x+y*3)*.17,wind:0,rush:0,rest:0,frozen:0});
       if(c==='~')this.water.push({x,y,ice:false});
       if(c==='o')this.discs.push({x,y,on:false});
       if(c==='h')this.items.push({x,y,type:'life'});
       if(c==='p')this.pads.push({x,y});
       if(c==='E')this.exit={x,y};
-      if(!'#bcBg~kF'.includes(c))row[x]='.';
+      if(!'#bcBg~kFT'.includes(c))row[x]='.';
     }));
     this.total=this.mobs.length;
   }
@@ -32,6 +33,14 @@ class World {
     let x=p.x+dirs[d][0],y=p.y+dirs[d][1];
     if(!this.free(x,y))return false;
     p.face=d;p.target={x,y};return true
+  }
+  reverse(d){
+    const p=this.player;
+    if(p.roll||!p.target||d!==(p.face+2)%4)return;
+    const x=p.target.x+dirs[d][0],y=p.target.y+dirs[d][1];
+    // Jamais atravesse uma bomba que ficou para trás.
+    if(!this.free(x,y)&&!same(tiles(p),{x,y}))return;
+    p.target={x,y};p.face=d
   }
   move(p,speed,dt){
     if(!p.target)return;
@@ -58,6 +67,7 @@ class World {
     p.plant=.24;this.bombs.push({...t,ttl:2.1,reach:p.reach,moveIn:.35});this.emit('place',t)
   }
   special(){
+    if(this.storm)return pulse(this);
     if(this.cold)return this.freeze();
     if(!this.forge||this.done)return;
     for(const bomb of this.bombs)bomb.ttl=0
@@ -103,6 +113,11 @@ class World {
   dash(d){
     let p=this.player;
     if(p.cool>0)return;
+    if(p.target&&d!=null&&d!==p.face){
+      if(d===(p.face+2)%4){this.reverse(d);if(p.face!==d)return}
+      else if(this.free(p.target.x+dirs[d][0],p.target.y+dirs[d][1]))p.turn=d;
+      else return
+    }
     if(!p.target&&!this.stepTo(p,d??p.face))return;
     p.cool=3;p.roll=2;p.rolling=0;p.inv=Math.max(p.inv,.31);this.emit('dash',tiles(p))
   }
@@ -164,7 +179,8 @@ class World {
     if(hitBoss&&this.forge&&!boss.shield&&!weakHit){this.emit('armor',{x:6,y:4});return}
     if(hitBoss&&boss.shield){this.emit('blocked',{x:6,y:4});return}
     if(hitBoss&&boss.hp>0&&boss.flash<=0){
-      boss.flash=.65;boss.hp--;if(this.forge)boss.weak=12-boss.weak;if(this.id===5&&boss.hp)boss.shield=true;
+      boss.flash=.65;boss.hp--;if(this.forge)boss.weak=12-boss.weak;if((this.id===5||this.storm)&&boss.hp)boss.shield=true;
+      if(this.storm)for(const tower of this.towers)tower.on=false;
       this.emit('strike',{x:6,y:4});
       if(this.forge&&boss.hp===2){boss.shield=true;this.emit('shieldUp',{x:6,y:4})}
       if(!boss.hp){
@@ -191,6 +207,11 @@ class World {
           const diagonal=Math.abs(x-t.x)===Math.abs(y-t.y);
           const gears=(x+y+b.cycle)%4===0;
           inLine=(b.vertical?diagonal:(x===t.x||y===t.y))||(b.hp<=2&&gears)
+        }
+        if(this.storm){
+          const dx=Math.abs(x-t.x),dy=Math.abs(y-t.y);
+          inLine=b.vertical?(dx===0||dy===0||dx+dy===2):((x+y+b.cycle)%4===0||dx===dy);
+          if(b.hp===1&&(x-y+b.cycle)%5===0)inLine=true
         }
         if(this.id===7){
           const dx=Math.abs(x-t.x),dy=Math.abs(y-t.y);
@@ -246,7 +267,7 @@ class World {
       }
       this.stepTo(m,d);
     }
-    this.move(m,m.sprinting?5.1:m.type==='j'?(distance(m,this.player)<3?1.76:1.08):m.type==='w'?1.18+.53*Math.sin(this.time*3+m.phase):m.type==='a'?1.65:m.type==='s'?1.32:1.02,dt);
+    this.move(m,m.type==='n'?1.42+.36*Math.cos(this.time*4):m.sprinting?5.1:m.type==='j'?(distance(m,this.player)<3?1.76:1.08):m.type==='w'?1.18+.53*Math.sin(this.time*3+m.phase):m.type==='a'?1.65:m.type==='s'?1.32:1.02,dt);
     if(!m.target)m.sprinting=false
   }
   tick(dt,dir){
@@ -258,8 +279,12 @@ class World {
     if(!p.target)this.stepTo(p,dir);
     p.still=p.target?0:p.still+dt;
     this.move(p,p.roll?10:4.75,dt);
-    if(p.roll&&!p.target&&--p.roll&&!this.stepTo(p,p.face))p.roll=0;
+    if(p.roll&&!p.target){
+      const d=p.turn??p.face;p.turn=null;
+      if(--p.roll&&!this.stepTo(p,d))p.roll=0
+    }
     this.fire=this.fire.filter(f=>(f.ttl-=dt)>0);
+    if(this.storm)stormStep(this,dt);
     if(this.cold)this.updateIce(dt);
     if(this.forge)this.conveyors(dt);
     this.roots(dt);
@@ -283,7 +308,7 @@ class World {
       if(i.type==='bird')this.rescued++;
       this.emit(i.type,i);return false
     });
-    const cleared=this.boss?!this.boss.hp:this.forge?this.out===this.furnaces.length:this.discs.length?this.lit===this.discs.length:this.id===4?this.rescued===3:this.gems===3;
+    const cleared=this.boss?!this.boss.hp:this.storm?this.lit===3:this.forge?this.out===this.furnaces.length:this.discs.length?this.lit===this.discs.length:this.id===4?this.rescued===3:this.gems===3;
     if(!this.open&&cleared){
       this.open=true;this.emit('open',this.exit)
     }

@@ -130,6 +130,36 @@ const maps = [
       'h...b.j.b...h'
     ],
     drops:{'3,0':'extra','9,0':'life','4,8':'power','8,8':'life','5,2':'life','7,2':'extra'}
+  },
+  {
+    title:'Torres do Céu',zone:'Palácio das nuvens',
+    intro:'Alinhe-se com as três torres e use o pulso elétrico (E ou botão azul). Ele atravessa o corredor e paralisa as nuvens. Exploda as caixas que bloqueiam o raio.',
+    grid:[
+      '...b..T...b.E',
+      '.#.#.#.#.#.#.',
+      '....b...n.b..',
+      '.#.#.#b#.#.#.',
+      'T.b..n.b....T',
+      '.#.#b#.#.#b#.',
+      '..n.b...b....',
+      '.#.#.#.#.#.#.',
+      'h...b.p...p.h'
+    ],drops:{'3,0':'extra','4,2':'life','2,4':'power','10,2':'life','8,6':'extra','7,4':'life'}
+  },
+  {
+    title:'Rei Trovão',zone:'O trono da tempestade',
+    intro:'Use o pulso na torre indicada pela seta. Com o escudo desligado, acerte o Rei com uma bomba. Repita três vezes, alternando os lados, e desvie dos raios.',
+    grid:[
+      '...b..n..b..E',
+      '.#.#.#.#.#.#.',
+      'T....b.b....T',
+      '.#.#.BBB.#.#.',
+      '..b..BBB..b..',
+      '.#.#.....#.#.',
+      '..p....n..p..',
+      '.#.#b#.#b#.#.',
+      'h...b...b...h'
+    ],drops:{'3,0':'power','9,0':'extra','5,2':'life','7,2':'life','2,4':'extra','10,4':'power','4,8':'life','8,8':'life'}
   }
 ];
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];

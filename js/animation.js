@@ -7,13 +7,13 @@ const foeRects=[
  [9,467,135,138],[161,467,145,139],[314,473,151,135],[470,474,141,135]
 ];
 function cel(c,sheet,i,x,y,w,h=w,flip=false,angle=0){
-  const rects=sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
+  const rects=sheet===stormSheet?stormRects:sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
   let [u,v,a,b]=rects[i],k=sheet.width/620,f=Math.min(w/a,h/b);
   c.save();c.translate(x,y);if(flip)c.scale(-1,1);if(angle)c.rotate(angle);
   c.drawImage(sheet,u*k,v*k,a*k,b*k,-a*f/2,-b*f/2,a*f,b*f);
   c.restore()
 }
-function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48][id],w)}
+function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48,75,64][id],w)}
 function paintHero(c,p,t){
   let x=p.x*100,y=p.y*100;
   const side=p.face===0||p.face===2,left=p.face===2,run=!!p.target;
@@ -46,6 +46,14 @@ function paintMob(c,m,t,w){
   const x=m.x*100,y=m.y*100,left=m.face===2;
   const phase=t+m.phase, frame=Math.floor(phase*(m.type==='a'?10:6))%4;
   let f=frame;
+  if(m.type==='n'){
+    const stunned=m.frozen>0;
+    shade(x,y,29);
+    if(stunned)aura(c,x,y,70,'#ffdc3b');
+    cel(c,stormSheet,stunned?7:[4,5,4,6][frame],x,y-15+Math.sin(phase*6)*6,102,90,left);
+    if(stunned)box(c,x-33,y+32,66*m.frozen/2.5,6,3,'#ffdf4b');
+    return
+  }
   if(m.type==='j'){
     shade(x,y,31);aura(c,x,y,56,'#ff621887');
     cel(c,forgeSheet,[4,5,6,5][frame],x,y-15+Math.sin(phase*8)*7,98,87,left);return
@@ -97,7 +105,7 @@ function paintBoss(c,w,t){
   const x=600+(b.flash>0?Math.sin(t*50)*b.flash*12:0);
   shade(600,400,124);
   if(metal) aura(c,x,352,180,b.shield?'#42fcff':'#ff852e');
-  cel(c,w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(metal||w.cold||w.forge?0:12)+pose,x,350+lunge+Math.sin(4*t)*4,280,216);
+  cel(c,w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(metal||w.cold||w.forge||w.storm?0:12)+pose,x,350+lunge+Math.sin(4*t)*4,280,216);
   if(b.shield){
     c.save();c.strokeStyle='#91fffc';c.lineWidth=6;c.setLineDash([33,12]);c.lineDashOffset=-t*65;
     oval(c,x,350,145,111,'#73edff38');c.stroke();c.restore()
