@@ -1,0 +1,109 @@
+'use strict';
+const maps = [
+  {
+    title:'Bosque dos Estopins', zone:'A clareira',
+    goal:'Encontre os 3 cristais',
+    intro:'Exploda as caixas com brilho azul e pegue os três cristais. Depois, entre no portal.',
+    grid:[
+      '...b..m..b..E',
+      '.#.#.#b#.#.#.',
+      '..b...c..b..m',
+      'b#.#b#.#.#.#.',
+      'c...m..b..b..',
+      '.#b#.#.#b#.#b',
+      '..b...b..m..c',
+      '.#.#b#.#.#b#.',
+      'h...b..s....b'
+    ],
+    drops:{'3,0':'power','2,2':'extra','7,4':'life','6,6':'power','9,2':'extra','10,7':'life'}
+  },
+  {
+    title:'Ruínas do Carvalho', zone:'O guardião',
+    goal:'Derrote o Carvalho',
+    intro:'Acerte o tronco com três explosões. Saia das faixas vermelhas antes que as raízes brotem. Os círculos violetas são atalhos.',
+    grid:[
+      '...b...b....E',
+      '.#.#.#.#.#.#.',
+      '..p..b.b..a..',
+      'b#.#.BBB.#.#b',
+      '...b.BBB.b...',
+      '.#.#.....#.#.',
+      '..a..b.b..p..',
+      '.#.#.#.#.#.#.',
+      'h...b..b...bh'
+    ],
+    drops:{'3,0':'extra','0,3':'power','5,2':'life','9,4':'power','4,8':'extra','7,6':'life'}
+  },
+  {
+    title:'Dunas do Sol', zone:'O caminho das dunas',
+    intro:'Atinja os três discos dourados com explosões. Cada disco aceso fica verde e abre uma passagem. Quando o escorpião parar e erguer a cauda, saia da linha de ataque.',
+    grid:[
+      '...b..#..b..E',
+      '.#.#.###.#.#.',
+      '..o...g..q..o',
+      'b#.#b###b#.#.',
+      '...b..g..b...',
+      '.#b#.###.#.#b',
+      '..q...g..a...',
+      '.#.#b#.#.#.#.',
+      'h..b..o...b.h'
+    ],
+    drops:{'3,0':'extra','0,3':'power','3,4':'life','8,3':'extra','10,8':'power','9,4':'life'},
+    gates:[[6,4],[6,6],[6,2]]
+  },
+  {
+    title:'Templo de Ferro', zone:'O escaravelho',
+    intro:'Ative os dois discos com explosões para derrubar o escudo. Acerte o Escaravelho quatro vezes e desvie das engrenagens nas casas vermelhas.',
+    grid:[
+      '...b....b...E',
+      '.#.#.#.#.#.#.',
+      'o...b.a.b...o',
+      '.#.#.BBB.#.#.',
+      '..p..BBB..p..',
+      'b#.#.....#.#b',
+      '..q..b.b..q..',
+      '.#.#.#.#.#.#.',
+      'h...b...b...h'
+    ],
+    drops:{'3,0':'power','4,2':'extra','8,2':'life','0,5':'life','12,5':'extra','5,6':'power','7,6':'life'}
+  },
+  {
+    title:'Geleira do Eco',zone:'O resgate',
+    intro:'Use E ou a bomba azul perto da água para criar pontes. Quebre o gelo dos três pinguins com bombas comuns e toque neles para resgatá-los.',
+    grid:[
+      '...b~...~b..E',
+      '.#.#~#.#~#.#.',
+      '..k.~.w.~...w',
+      'b#.#~#b#~#.#b',
+      '....~.k.~.b..',
+      '.#b#~#.#~#.#.',
+      '..w.~...~.k..',
+      '.#.#~#.#~#b#.',
+      'h...~b.s~...h'
+    ],
+    drops:{'3,0':'extra','0,3':'power','6,3':'life','5,8':'extra','10,4':'life','10,7':'power'}
+  },
+  {
+    title:'Trono da Nevasca',zone:'O Urso Glacial',
+    intro:'Perto do Urso Glacial, use a bomba azul para quebrar a armadura. Acerte o urso com uma bomba comum e repita três vezes. Fuja dos espinhos nas casas vermelhas.',
+    grid:[
+      '...b..w..b..E',
+      '.#.#.#.#.#.#.',
+      '..~..b.b..~..',
+      '.#~#.BBB.#~#.',
+      '..~..BBB..~..',
+      '.#~#.....#~#.',
+      '..~..b.b..~..',
+      '.#.#.#.#.#.#.',
+      'h..b..w..b..h'
+    ],
+    drops:{'3,0':'extra','5,2':'life','7,2':'power','3,8':'power','5,6':'extra','7,6':'life','9,8':'life'}
+  }
+];
+const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
+const W=13,H=9, keyOf=(x,y)=>x+','+y;
+const same=(a,b)=>a.x===b.x && a.y===b.y;
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const tiles=(p)=>({x:Math.round(p.x),y:Math.round(p.y)});
+const inside=(x,y)=>x>=0 && x<W && y>=0 && y<H;
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');

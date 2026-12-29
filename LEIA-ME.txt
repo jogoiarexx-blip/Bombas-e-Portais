@@ -1,0 +1,73 @@
+BOMBAS & PORTAIS   |   v0.3.0
+Campanha solo com seis fases
+
+COMO ABRIR
+Extraia todo o ZIP para uma pasta. Abra index.html no navegador.
+O jogo funciona offline. Não precisa instalar programas nem usar um servidor.
+Para hospedar, mantenha index.html na raiz, junto das pastas assets, audio, css e js.
+
+CONTROLES
+Use WASD ou as setas para andar. Aperte Espaço para colocar uma bomba.
+Shift faz Pipo rolar por até duas casas. A habilidade recarrega em três segundos.
+Esc ou P pausa. No celular, arraste o direcional e use os dois botões à direita.
+O menu de som permite ligar ou desligar música e efeitos separadamente.
+
+BOSQUE DOS ESTOPINS
+Procure as três caixas marcadas com cristais azuis. Ponha uma bomba por perto e dobre
+a esquina para se proteger. Espere o fogo apagar e passe por cima do cristal.
+Após pegar os três, vá até o portal no canto superior direito.
+
+RUÍNAS DO CARVALHO
+Acerte o chefe com três explosões separadas. Ataques simultâneos contam uma vez.
+A marca vermelha indica onde as raízes vão surgir. Saia antes de elas brotarem.
+Os dois círculos roxos formam um atalho. Quando o chefe cair, alcance a saída.
+
+DUNAS DO SOL
+Acerte cada disco dourado com a explosão de uma bomba. O disco fica verde e
+abre uma passagem na muralha central. Ao perceber o escorpião armando o bote,
+saia da linha dele. Acenda os três discos e chegue ao portal.
+
+TEMPLO DE FERRO
+Ative um disco em cada lateral da arena para desarmar o escudo do Escaravelho.
+Use os atalhos roxos para atravessar o templo. Acerte o corpo do chefe com
+quatro explosões separadas. Desvie dos avisos vermelhos antes que as engrenagens
+apareçam. Após a vitória, atravesse o portal.
+
+GELEIRA DO ECO
+A fase 5 também pode ser iniciada pelo menu Escolher fase. Na margem, aperte E ou
+toque na bomba azul. O gelo cria pontes permanentes sobre a água e paralisa
+inimigos próximos por três segundos. Recarrega em quatro segundos e não fere
+Pipo. Use a bomba comum para abrir os três blocos de gelo com pinguins.
+Espere o fogo apagar, passe sobre cada ave para resgatá-la e siga para a saída.
+
+TRONO DA NEVASCA
+Vença a fase 5 para desbloquear a 6. Use a bomba de gelo a uma ou duas casas do
+Urso Glacial. Quando a armadura sumir, acerte o corpo com uma explosão comum.
+A armadura volta depois de cada golpe. Repita até acertar três vezes. Afaste-se
+das casas vermelhas antes da chegada dos espinhos.
+
+AMULETOS
+Com 2, 4 e 6 estrelas, você libera uma bomba extra, mais alcance e um escudo
+que absorve um golpe, respectivamente. Escolha um amuleto antes de iniciar
+qualquer fase. Ele será reaplicado quando você reiniciar a fase.
+
+BÔNUS E ESTRELAS
+Corações restauram vida, o ícone azul dá outra bomba simultânea e o laranja
+aumenta o alcance. A explosão também pode acender outra bomba.
+Cada fase dá uma estrela pela vitória, outra por eliminar todos os inimigos
+e outra por terminar sem sofrer dano. Tente conseguir as dezoito.
+
+PROGRESSO
+O navegador guarda as fases liberadas, as melhores pontuações em estrelas, os tempos
+e as preferências de áudio quando permite armazenamento local. Para continuar, use
+o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
+andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
+progressos independentes. Se o navegador encontrar os dados anteriores da
+versão 0.2.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
+uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
+
+CRÉDITOS
+Arte e trilha originais para Bombas & Portais.
+A fonte aventura.woff é um subconjunto de Open Sans ExtraBold.
+Créditos e licença da fonte em assets/OpenSans.txt e assets/Apache-2.0.txt.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05252b">
+<title>Bombas &amp; Portais • A Liga dos Estopins</title>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="5"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M2 5L9 2L15 5L22 2V19L15 22L9 19L2 22Z M9 2V19 M15 5V22"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z M16 8Q20 12 16 16M19 4Q27 12 19 20"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z M16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></symbol>
+<symbol id="fast" viewBox="0 0 24 24"><path d="M4 5L11 12L4 19M13 5L20 12L13 19" stroke-width="4"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15"/></symbol>
+</defs></svg>
+<div id="sky"></div><div id="sparks"></div>
+<main id="menu" hidden>
+<div id="front">
+<svg id="logo" viewBox="0 0 610 310" role="img" aria-label="Bombas e Portais">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffbd6"/><stop offset=".4" stop-color="#ffe764"/><stop offset="1" stop-color="#ff9d0c"/></linearGradient>
+<linearGradient id="mint" x2="0" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#a8fff0"/><stop offset="1" stop-color="#2bdfca"/></linearGradient>
+<text id="a" x="304" y="133" textLength="542" lengthAdjust="spacingAndGlyphs">BOMBAS</text>
+<text id="b" x="304" y="258" textLength="560" lengthAdjust="spacingAndGlyphs">PORTAIS</text>
+</defs>
+<g stroke-linejoin="round" stroke="#061b23" stroke-width="30" transform="translate(0,12)">
+<use href="#a"/><use href="#b"/></g>
+<g stroke-linejoin="round" stroke="#061b23" stroke-width="26"><use href="#a"/><use href="#b"/></g>
+<g stroke-linejoin="round" stroke-width="8" transform="translate(0,6)"><use href="#a" stroke="#b84b05"/><use href="#b" stroke="#087e86"/></g>
+<use href="#a" fill="url(#gold)" stroke="#ffe979" stroke-width="2"/><use href="#b" fill="url(#mint)" stroke="#bcfff3" stroke-width="2"/>
+<g transform="translate(305 150) rotate(6)"><path d="M-79 0H79" stroke="#082532" stroke-width="15"/><path d="M-72 0H72" stroke="#ffb62b" stroke-width="4"/><circle r="39" fill="#081e24"/><circle r="32" fill="#e95720" stroke="#ffb724" stroke-width="4"/><text y="19" font-size="54" fill="#fff9d8">&amp;</text></g>
+</svg>
+<nav><button class="primary" id="go"><svg><use href="#play"/></svg><span>Jogar</span></button>
+<button data-act="levels"><svg><use href="#map"/></svg>Escolher fase</button>
+<button data-act="help"><svg><use href="#book"/></svg>Como jogar</button></nav>
+</div>
+<footer>V. 0.3.0</footer>
+</main>
+<div id="tools"><button class="round" id="audio" aria-label="Som"><svg><use href="#sound"/></svg></button><button class="round" id="screen" aria-label="Tela cheia"><svg><use href="#full"/></svg></button></div>
+<section id="game" hidden>
+<div id="stage">
+<header>
+<div class="stats"><div id="hearts"></div><div id="inventory"></div></div>
+<div id="mission"><small id="levelName"></small><strong id="objective"></strong></div>
+<div class="actions"><span id="time"></span><button class="round" data-act="pause" aria-label="Pausar"><svg><use href="#pause"/></svg></button></div>
+</header>
+<canvas id="board" width="1400" height="1000" aria-label="Arena de Bombas e Portais"></canvas>
+<div id="toast"></div>
+<div id="keys"><span><kbd>WASD</kbd> Mover</span><span><kbd>Espaço</kbd> Bomba</span><span><kbd>Shift</kbd> Rolar <b id="ready"></b></span><span id="iceKey" hidden><kbd>E</kbd> Gelo <b id="iceReady"></b></span><span><kbd>Esc</kbd> Pausa</span></div>
+</div>
+<div id="mobile">
+<div id="pad"><i>▲</i><i>▲</i><i>▲</i><i>▲</i><div id="knob"></div></div>
+<div id="buttons"><button id="ice" class="round" hidden aria-label="Bomba de gelo"><span></span></button><button id="roll" class="round" aria-label="Rolar"><svg><use href="#fast"/></svg></button><button id="plant" class="round primary" aria-label="Bomba"></button></div>
+</div>
+</section>
+<div id="veil" hidden><article id="panel"></article></div>
+<div id="loading">Abrindo o portal…</div>
+<script src="js/maps.js"></script><script src="js/world.js"></script><script src="js/glacier.js"></script><script src="js/animation.js"></script><script src="js/art.js"></script><script src="js/main.js"></script>
+</body></html>
