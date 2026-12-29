@@ -1,5 +1,5 @@
-BOMBAS & PORTAIS   |   v0.3.0
-Campanha solo com seis fases
+BOMBAS & PORTAIS   |   v0.4.0
+Campanha solo com oito fases
 
 COMO ABRIR
 Extraia todo o ZIP para uma pasta. Abra index.html no navegador.
@@ -46,6 +46,18 @@ Urso Glacial. Quando a armadura sumir, acerte o corpo com uma explosão comum.
 A armadura volta depois de cada golpe. Repita até acertar três vezes. Afaste-se
 das casas vermelhas antes da chegada dos espinhos.
 
+MINAS DE BRASA
+A fase 7 está disponível em Escolher fase. Apague as três fornalhas acertando-as
+com explosões. As esteiras transportam as bombas na direção das setas. Use E ou
+toque no botão vermelho para detonar todas as bombas antes do fim do pavio.
+As grelhas com exclamação vão entrar em erupção. Saia delas antes da lava subir.
+
+TITÃ DA FORJA
+Acerte a faixa dourada à esquerda do chefe. A cada golpe o alvo muda de lado.
+Quando ele estiver com metade da vida, apague com explosões as duas fornalhas
+que se acenderão nas laterais. Volte a atingir as partes douradas até derrotá-lo
+e entre no portal. Use os atalhos roxos para trocar de lado mais rápido.
+
 AMULETOS
 Com 2, 4 e 6 estrelas, você libera uma bomba extra, mais alcance e um escudo
 que absorve um golpe, respectivamente. Escolha um amuleto antes de iniciar
@@ -55,7 +67,7 @@ BÔNUS E ESTRELAS
 Corações restauram vida, o ícone azul dá outra bomba simultânea e o laranja
 aumenta o alcance. A explosão também pode acender outra bomba.
 Cada fase dá uma estrela pela vitória, outra por eliminar todos os inimigos
-e outra por terminar sem sofrer dano. Tente conseguir as dezoito.
+e outra por terminar sem sofrer dano. Tente conseguir as vinte e quatro.
 
 PROGRESSO
 O navegador guarda as fases liberadas, as melhores pontuações em estrelas, os tempos
@@ -63,7 +75,7 @@ e as preferências de áudio quando permite armazenamento local. Para continuar,
 o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
 andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
 progressos independentes. Se o navegador encontrar os dados anteriores da
-versão 0.2.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+versão 0.3.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
 os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
 uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
 

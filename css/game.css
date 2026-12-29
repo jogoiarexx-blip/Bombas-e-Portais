@@ -134,3 +134,11 @@ header{font-size:clamp(11px,3.4vh,16px)}
 .charm{margin:4px auto;font-size:11px}
 .charm select{margin-top:3px;padding:5px;font-size:13px}
 }
+
+.playing.forge #sky{background:radial-gradient(ellipse at 20% 90%,#9a351a,transparent 62%),radial-gradient(ellipse at 90% 80%,#68162a,#190e24);filter:none}
+.forge #sky:after{display:none}
+.forge #sparks i{background:#ffcb52;box-shadow:0 0 10px 3px #ff5a00}
+.forge #ice{background:linear-gradient(#ff9860,#c32926);border-color:#ffd0a4}
+#panel .chapters button[data-act=start6],#panel .chapters button[data-act=start7]{background:linear-gradient(#89452d,#471a2d);border-color:#ffb369}
+@media(max-width:550px){#panel .chapters button{padding:2px 10px}}
+@media(max-width:360px){#panel .chapters button .pic{display:none}}

@@ -7,16 +7,20 @@ class World {
     this.grid=this.map.grid.map(row=>[...row]);
     this.mobs=[];this.items=[];this.pads=[];this.bombs=[];this.fire=[];this.hits=[];
     this.discs=[];this.lit=0;
-    this.cold=id>=4;this.water=[];this.frost=null;this.recharge=0;this.rescued=0;
-    this.boss=(id===1||id===3||id===5)?{hp:id===3?4:3,shield:id===3||id===5,flash:0,delay:4.5,warning:0,active:0,areas:[],cycle:0}:null;
+    this.cold=id===4||id===5;this.water=[];this.frost=null;this.recharge=0;this.rescued=0;
+    this.forge=id>=6;this.belts=new Map();this.furnaces=[];this.vents=[];this.out=0;
+    this.boss=id%2===1?{hp:id===3||id===7?4:3,weak:5,shield:id===3||id===5,flash:0,delay:4.5,warning:0,active:0,areas:[],cycle:0}:null;
     this.grid.forEach((row,y)=>row.forEach((c,x)=>{
-      if('msaqw'.includes(c))this.mobs.push({x,y,face:x>6?2:0,type:c,wait:.7,phase:(x+y*3)*.17,wind:0,rush:0,rest:0,frozen:0});
+      if(c==='>'||c==='<')this.belts.set(keyOf(x,y),{x,y,dx:c==='>'?1:-1});
+      if(c==='F')this.furnaces.push({x,y,off:false});
+      if(c==='v')this.vents.push({x,y,offset:this.vents.length*1.2,heat:0});
+      if('msaqwj'.includes(c))this.mobs.push({x,y,face:x>6?2:0,type:c,wait:.7,phase:(x+y*3)*.17,wind:0,rush:0,rest:0,frozen:0});
       if(c==='~')this.water.push({x,y,ice:false});
       if(c==='o')this.discs.push({x,y,on:false});
       if(c==='h')this.items.push({x,y,type:'life'});
       if(c==='p')this.pads.push({x,y});
       if(c==='E')this.exit={x,y};
-      if(!'#bcBg~k'.includes(c))row[x]='.';
+      if(!'#bcBg~kF'.includes(c))row[x]='.';
     }));
     this.total=this.mobs.length;
   }
@@ -51,7 +55,25 @@ class World {
   place(){
     const p=this.player, t=tiles(p);
     if(this.bombs.length>=p.max||!this.free(t.x,t.y)||p.roll>0)return;
-    p.plant=.24;this.bombs.push({...t,ttl:2.1,reach:p.reach});this.emit('place',t)
+    p.plant=.24;this.bombs.push({...t,ttl:2.1,reach:p.reach,moveIn:.35});this.emit('place',t)
+  }
+  special(){
+    if(this.cold)return this.freeze();
+    if(!this.forge||this.done)return;
+    for(const bomb of this.bombs)bomb.ttl=0
+  }
+  conveyors(dt){
+    for(const v of this.vents)v.heat=(this.time+v.offset)%5.8;
+    const p=this.player;
+    for(const b of this.bombs){
+      const belt=this.belts.get(keyOf(b.x,b.y));
+      if(!belt||b.ttl<=0||(b.moveIn-=dt)>0)continue;
+      b.moveIn=.35;
+      const dest={x:b.x+belt.dx,y:b.y};
+      if(!this.free(dest.x,dest.y)||same(tiles(p),dest)||p.target&&same(p.target,dest))continue;
+      b.x=dest.x;b.slide=belt.dx;b.slidAt=this.time;
+      if(this.fire.some(f=>same(f,b)))b.ttl=0
+    }
   }
   freeze(){
     if(!this.cold||this.recharge>0||this.done)return;
@@ -116,7 +138,7 @@ class World {
   }
   detonate(b){
     this.bombs.splice(this.bombs.indexOf(b),1);this.emit('boom',b);
-    let hitBoss=false;
+    let hitBoss=false,weakHit=false;
     for(let t of this.rays(b)){
       let {x,y}=t,c=this.tile(x,y),next=this.bombAt(x,y);
       if(next)next.ttl=0;
@@ -127,14 +149,24 @@ class World {
         if(drop)this.items.push({...t,type:drop});
         this.emit('wood',t)
       }
-      if(c==='B')hitBoss=true;
+      if(c==='F'){
+        const stove=this.furnaces.find(a=>same(a,t));
+        if(!stove.off){
+          if(this.boss&&!this.boss.shield){this.emit('dormant',t);continue}
+          stove.off=true;this.out++;this.emit('stove',t);
+          if(this.boss&&this.out===2){this.boss.shield=false;this.emit('unshield',{x:6,y:4})}
+        }
+      }
+      if(c==='B'){hitBoss=true;if(x===this.boss.weak)weakHit=true}
       this.fire.push({...t,ttl:.43})
     }
     let boss=this.boss;
+    if(hitBoss&&this.forge&&!boss.shield&&!weakHit){this.emit('armor',{x:6,y:4});return}
     if(hitBoss&&boss.shield){this.emit('blocked',{x:6,y:4});return}
     if(hitBoss&&boss.hp>0&&boss.flash<=0){
-      boss.flash=.65;boss.hp--;if(this.id===5&&boss.hp)boss.shield=true;
+      boss.flash=.65;boss.hp--;if(this.forge)boss.weak=12-boss.weak;if(this.id===5&&boss.hp)boss.shield=true;
       this.emit('strike',{x:6,y:4});
+      if(this.forge&&boss.hp===2){boss.shield=true;this.emit('shieldUp',{x:6,y:4})}
       if(!boss.hp){
         boss.areas=[];boss.active=0;boss.warning=0;
         for(let x=5;x<=7;x++)this.grid[3][x]=this.grid[4][x]='.';
@@ -159,6 +191,11 @@ class World {
           const diagonal=Math.abs(x-t.x)===Math.abs(y-t.y);
           const gears=(x+y+b.cycle)%4===0;
           inLine=(b.vertical?diagonal:(x===t.x||y===t.y))||(b.hp<=2&&gears)
+        }
+        if(this.id===7){
+          const dx=Math.abs(x-t.x),dy=Math.abs(y-t.y);
+          inLine=b.vertical?(dy===0||dx===0):(dx===dy||dx+dy<=1);
+          if(b.hp<=2&&(x+2*y+b.cycle)%6===0)inLine=true
         }
         if(this.id===5){
           const dx=Math.abs(x-t.x),dy=Math.abs(y-t.y);
@@ -201,7 +238,7 @@ class World {
       });
       if(!candidates.length)return;
       let d=m.face;
-      if(m.type!=='m'&&distance(m,this.player)<5){
+      if(m.type!=='m'&&distance(m,this.player)<(m.type==='j'?3.25:5)){
         const cost=i=>distance({x:m.x+dirs[i][0],y:m.y+dirs[i][1]},this.player);
         d=candidates.sort((a,b)=>cost(a)-cost(b))[0];
       }else if(!candidates.includes(d)){
@@ -209,7 +246,7 @@ class World {
       }
       this.stepTo(m,d);
     }
-    this.move(m,m.sprinting?5.1:m.type==='w'?1.18+.53*Math.sin(this.time*3+m.phase):m.type==='a'?1.65:m.type==='s'?1.32:1.02,dt);
+    this.move(m,m.sprinting?5.1:m.type==='j'?(distance(m,this.player)<3?1.76:1.08):m.type==='w'?1.18+.53*Math.sin(this.time*3+m.phase):m.type==='a'?1.65:m.type==='s'?1.32:1.02,dt);
     if(!m.target)m.sprinting=false
   }
   tick(dt,dir){
@@ -224,6 +261,7 @@ class World {
     if(p.roll&&!p.target&&--p.roll&&!this.stepTo(p,p.face))p.roll=0;
     this.fire=this.fire.filter(f=>(f.ttl-=dt)>0);
     if(this.cold)this.updateIce(dt);
+    if(this.forge)this.conveyors(dt);
     this.roots(dt);
     for(const m of this.mobs)this.enemy(m,dt);
     for(const b of this.bombs)b.ttl-=dt;
@@ -234,7 +272,7 @@ class World {
       if(!burned(m))return true;
       this.emit('kill',m);return false
     });
-    if(burned(p)||this.mobs.some(m=>!m.frozen&&distance(m,p)<.62)||(this.boss?.active>0&&this.boss.areas.some(t=>distance(t,p)<.67)))this.damage();
+    if(burned(p)||this.vents.some(v=>v.heat>=5&&distance(v,p)<.59)||this.mobs.some(m=>!m.frozen&&distance(m,p)<.62)||(this.boss?.active>0&&this.boss.areas.some(t=>distance(t,p)<.67)))this.damage();
     if(this.done)return;
     this.items=this.items.filter(i=>{
       if(distance(i,p)>.36||burned(i))return true;
@@ -245,7 +283,7 @@ class World {
       if(i.type==='bird')this.rescued++;
       this.emit(i.type,i);return false
     });
-    const cleared=this.boss?!this.boss.hp:this.discs.length?this.lit===this.discs.length:this.id===4?this.rescued===3:this.gems===3;
+    const cleared=this.boss?!this.boss.hp:this.forge?this.out===this.furnaces.length:this.discs.length?this.lit===this.discs.length:this.id===4?this.rescued===3:this.gems===3;
     if(!this.open&&cleared){
       this.open=true;this.emit('open',this.exit)
     }

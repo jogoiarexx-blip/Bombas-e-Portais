@@ -98,6 +98,38 @@ const maps = [
       'h..b..w..b..h'
     ],
     drops:{'3,0':'extra','5,2':'life','7,2':'power','3,8':'power','5,6':'extra','7,6':'life','9,8':'life'}
+  },
+  {
+    title:'Minas de Brasa', zone:'As fornalhas',
+    intro:'Apague as três fornalhas com explosões. As setas levam as bombas até o alvo. Use E ou o botão vermelho para detonar antes do fim do pavio. Cuidado com as grelhas acesas!',
+    grid:[
+      '..>>>>F..b..E',
+      '.#.#.#.#.#.#.',
+      '..b..j..v...j',
+      '.#.#b#.#.#.#.',
+      '.v....F<<<<..',
+      '.#.#.#.#b#.#.',
+      '..j.v..b..b..',
+      '.#.#.#.#.#.#.',
+      'h.>>>>F..v..h'
+    ],
+    drops:{'2,2':'extra','4,3':'life','8,5':'power','7,6':'life','9,0':'power','10,6':'extra'}
+  },
+  {
+    title:'Titã da Forja', zone:'O coração do vulcão',
+    intro:'Acerte o lado marcado em dourado. Após cada golpe, o Titã troca o lado vulnerável. Quando o Titã erguer o escudo, apague as duas fornalhas laterais com explosões. Desvie das erupções!',
+    grid:[
+      '...b..j..b..E',
+      '.#.#.#.#.#.#.',
+      'F.v..b.b..v..',
+      '.#.#.BBB.#.#.',
+      '..>>>BBB<<<..',
+      '.#.#.....#.#.',
+      '..p..v.v..p.F',
+      '.#.#.#.#.#.#.',
+      'h...b.j.b...h'
+    ],
+    drops:{'3,0':'extra','9,0':'life','4,8':'power','8,8':'life','5,2':'life','7,2':'extra'}
   }
 ];
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];
