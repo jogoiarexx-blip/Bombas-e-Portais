@@ -10,7 +10,7 @@ function targetTower(w){return w.boss?.shield?w.towers[(3-w.boss.hp)%2]:null}
 function pulse(w){
   if(w.recharge>0||w.done)return;
   const origin=tiles(w.player),hit=[origin],target=targetTower(w);
-  w.arc={origin,ends:[],age:0};w.recharge=3;w.emit('pulse',origin);
+  w.arc={origin,ends:[],age:0};w.cooldown(3);w.emit('pulse',origin);
   for(const [dx,dy] of dirs){
     let last=origin;
     for(let i=1;i<W;i++){

@@ -1,5 +1,5 @@
-BOMBAS & PORTAIS   |   v0.6.0
-Campanha solo com doze fases
+BOMBAS & PORTAIS   |   v0.7.0
+Campanha solo com 14 fases
 
 COMO ABRIR
 Extraia todo o ZIP para uma pasta. Abra index.html no navegador.
@@ -8,7 +8,7 @@ Para hospedar, mantenha index.html na raiz, junto das pastas assets, audio, css 
 
 CONTROLES
 No teclado, use as setas ou WASD. Espaço ou J coloca a bomba, Shift ou K faz
-Pipo rolar e E ou L usa o especial da fase. Esc ou P pausa. Para virar na
+o personagem rolar e E ou L usa o especial da fase. Esc ou P pausa. Para virar na
 próxima abertura, mantenha a direção atual e aperte a da curva antes de chegar.
 A rolagem avança até duas casas e recarrega em três segundos.
 
@@ -23,6 +23,13 @@ para ativá-lo. Mova com o analógico esquerdo ou a cruz. A confirma e coloca a
 bomba, B volta ou rola, X usa o especial e Start pausa ou continua. No seletor
 de amuleto use esquerda e direita, depois desça até Começar.
 O menu de som permite ligar ou desligar música e efeitos separadamente.
+
+PERSONAGENS
+Escolha Pipo ou Luma antes de começar uma fase. Pipo recupera a rolagem em
+3 segundos. Luma é liberada com 12 estrelas ou ao concluir a fase 13.
+Com ela, gelo, pulso elétrico, Bomba Espelho e parada do tempo recarregam 25%
+mais rápido. Nas fases sem recarga especial, ela carrega uma bomba extra.
+Sua rolagem leva 4 segundos para recarregar. A escolha é salva ao começar.
 
 BOSQUE DOS ESTOPINS
 Procure as três caixas marcadas com cristais azuis. Ponha uma bomba por perto e dobre
@@ -98,25 +105,42 @@ Com a coroa quebrada, use a bomba comum primeiro à direita e depois à
 esquerda. Os atalhos roxos ajudam a fugir das explosões e das chamas.
 A saída recupera o Coração dos Portais e mostra as estrelas conquistadas.
 
+FASE 13 · OFICINA DAS HORAS
+Abra Escolher fase e role a lista até o desafio. Você começa com 35 segundos.
+Exploda as caixas marcadas e passe sobre cada ampulheta depois do fogo.
+Cada uma rende mais 6 segundos. Colete as quatro e entre no portal antes
+que o relógio chegue a zero. Use os atalhos violetas na parte de baixo.
+
+FASE 14 · GUARDIÃO DO TEMPO
+Vença a Oficina para liberar este desafio de 60 segundos. Coloque uma bomba
+perto do chefe. Use o relógio e saia do alcance da explosão. Só o primeiro
+golpe de cada parada do tempo causa dano. Repita até acertar três golpes.
+As casas vermelhas indicam o próximo ataque das engrenagens.
+
+Nos dois desafios, E, L, X do controle ou o relógio na tela param a contagem,
+os inimigos e os ataques do chefe por 3 segundos. Os pavios e o fogo continuam
+ativos. A habilidade recarrega em 7 segundos com Pipo ou 5,25 com Luma.
+Os recordes registram o tempo total de jogo, sem contar os menus de pausa.
+
 AMULETOS
 Com 2, 4 e 6 estrelas, você libera uma bomba extra, mais alcance e um escudo
 que absorve um golpe, respectivamente. Com 10 estrelas, Passo ligeiro reduz a
-recarga da rolagem de 3 para 1,8 segundo. Escolha um amuleto antes de iniciar
+recarga da rolagem de 3 para 1,8 segundo com Pipo e de 4 para 2,4 segundos com Luma. Escolha um amuleto antes de iniciar
 qualquer fase. Ele será reaplicado quando você reiniciar a fase.
 
 BÔNUS E ESTRELAS
 Corações restauram vida, o ícone azul dá outra bomba simultânea e o laranja
 aumenta o alcance. A explosão também pode acender outra bomba.
 Cada fase dá uma estrela pela vitória, outra por eliminar todos os inimigos
-e outra por terminar sem sofrer dano. Tente conseguir as 36 estrelas.
+e outra por terminar sem sofrer dano. Tente conseguir as 42 estrelas.
 
 PROGRESSO
 O navegador guarda as fases liberadas, as melhores pontuações em estrelas, os tempos
-e as preferências de áudio e controles quando permite armazenamento local. Para continuar, use
+e as preferências de personagem, áudio e controles quando permite armazenamento local. Para continuar, use
 o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
 andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
 progressos independentes. Se o navegador encontrar os dados anteriores da
-versão 0.5.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+versão 0.6.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
 os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
 uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
 

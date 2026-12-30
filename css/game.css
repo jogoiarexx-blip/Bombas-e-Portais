@@ -225,3 +225,33 @@ header .actions{gap:5px}
 #panel .chapters button small{margin-top:1px}
 #panel:has(.chapters) h1{font-size:26px;margin:6px 0}
 }
+
+.playing.timed #sky{background:radial-gradient(ellipse at 16% 83%,#653920,transparent 61%),radial-gradient(ellipse at 89% 29%,#075849,transparent 70%),#101825;filter:none}
+.timed #sky:after{display:none}
+.timed #sparks i{background:#eaffc5;box-shadow:0 0 8px 3px #20efb9}
+.timed #ice{background:linear-gradient(#269978,#01433d);border-color:#ffe687}
+.timed #levelName{color:#ffd07f}
+#time.urgent{color:#ff916e}
+#time.heldTime{color:#68ffdf;text-shadow:0 0 9px #0ac5af}
+#panel .chapters button[data-act=start12],#panel .chapters button[data-act=start13]{background:linear-gradient(130deg,#226859,#0b3b37 60%,#614029);border-color:#efc065}
+.lineup{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#panel .lineup button{font-size:16px;gap:9px;padding:5px 3px;margin:0;border:2px solid #497578;border-radius:14px;min-height:48px}
+#panel .lineup button[aria-pressed=true]{border-color:#ffdf82;color:#ffeb95;background:linear-gradient(140deg,#356960,#134241);box-shadow:0 3px #844921,inset 0 0 0 2px #ffe37c28}
+#perk{color:#bdeae0;font:600 13px/1.3 system-ui;margin:10px 0 12px}
+.reward{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid #64dbbc;background:#0f4547;color:#ffdc75;padding:8px;border-radius:15px}
+.reward span{color:#ccf6ea;font:600 14px system-ui}
+@media(max-height:720px){#panel:has(.lineup)>.pic{display:none}#panel:has(.lineup) p{font-size:14px;margin:8px 0}#panel .lineup button .pic{zoom:.85}}
+@media(max-height:520px) and (min-width:560px){
+#panel:has(.lineup){display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-content:center;width:min(715px,94vw);padding:14px}
+#panel:has(.lineup)>:is(small,h1,p){grid-column:1}
+#panel:has(.lineup)>small{align-self:end}
+#panel:has(.lineup)>p{grid-row:3/6;align-self:start;font-size:13px}
+#panel:has(.lineup) h1{align-self:center;font-size:21px}
+#panel .lineup{grid-column:2;grid-row:1}
+#panel .lineup button{font-size:14px;padding:3px 1px;min-height:36px}
+#panel #perk{grid-column:2;grid-row:2;margin:8px 0 4px;font-size:12px}
+#panel:has(.lineup) .charm{grid-column:2;grid-row:3;margin:4px 0;min-width:0}
+#panel:has(.lineup)>button{grid-column:2;margin-top:8px;font-size:15px}
+}
+
+#toast:empty{display:none}

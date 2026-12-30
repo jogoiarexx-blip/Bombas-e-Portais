@@ -190,6 +190,36 @@ const maps = [
       '.#.#.#.#.#.#.',
       'h...b...b...h'
     ],drops:{'3,0':'power','9,0':'life','5,2':'life','7,2':'extra','4,6':'life','8,6':'life','4,8':'extra','8,8':'power'}
+  },
+  {
+    title:'Oficina das Horas',zone:'Desafio do relógio',limit:35,
+    intro:'Exploda as quatro caixas marcadas e pegue as ampulhetas. Cada uma dá mais 6 segundos. Use E ou o relógio para parar o tempo por 3 segundos. Os pavios continuam queimando!',
+    grid:[
+      '...G..t..b..E',
+      '.#.#b#.#.#.#.',
+      '..b....b..G..',
+      'b#.#.#.#b#.#.',
+      '...t.b.b.....',
+      '.#b#.#.#.#b#.',
+      'G....b..t.b..',
+      '.#.#b#.#.#.#.',
+      'h..p...G.p..h'
+    ],drops:{'2,2':'extra','5,4':'life','10,6':'power','4,1':'power','7,2':'life','10,5':'extra'}
+  },
+  {
+    title:'Guardião do Tempo',zone:'Desafio do relógio',limit:60,
+    intro:'Coloque uma bomba junto ao Guardião, pare o tempo e saia da explosão. Só o primeiro golpe de cada parada atravessa o escudo. Acerte três vezes e entre no portal antes do fim.',
+    grid:[
+      '...b..t..b..E',
+      '.#.#.#.#.#.#.',
+      '....b...b....',
+      '.#.#.BBB.#.#.',
+      '..p..BBB..p..',
+      '.#.#.....#.#.',
+      '....b...b....',
+      '.#.#.#.#.#.#.',
+      'h..b..t..b..h'
+    ],drops:{'3,0':'extra','9,0':'life','4,2':'life','8,2':'power','4,6':'power','8,6':'life','3,8':'extra','9,8':'life'}
   }
 ];
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];

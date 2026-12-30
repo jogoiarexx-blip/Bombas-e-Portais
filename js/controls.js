@@ -160,7 +160,7 @@ function gamepad(){
       const delta=d<2?1:-1;
       if(focus.tagName==='SELECT'&&d%2===0){
         const opts=Array.from(focus.options).filter(o=>!o.disabled);
-        focus.value=opts[(opts.findIndex(o=>o.selected)+delta+opts.length)%opts.length].value
+        focus.value=opts[(opts.findIndex(o=>o.selected)+delta+opts.length)%opts.length].value;focus.dispatchEvent(new Event('change'))
       }else list[index<0?(delta>0?0:list.length-1):(index+delta+list.length)%list.length].focus()
     }else if(edge(0)||edge(9)){
       (index>=0&&focus.tagName==='BUTTON'?focus:mode==='home'?$('go'):$('panel').querySelector('.primary'))?.click()

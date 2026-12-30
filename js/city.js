@@ -10,7 +10,7 @@ function mirrorBomb(w){
   if(!w.free(dst.x,dst.y)||dst.x===6){
     w.emit('obstructed',dst);return
   }
-  w.recharge=3;w.player.plant=.24;
+  w.cooldown(3);w.player.plant=.24;
   w.bombs.push({...dst,echo:true,reach:2,ttl:1.6});
   w.emit('mirror',dst)
 }
