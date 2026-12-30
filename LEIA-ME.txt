@@ -1,5 +1,5 @@
-BOMBAS & PORTAIS   |   v0.5.0
-Campanha solo com dez fases
+BOMBAS & PORTAIS   |   v0.6.0
+Campanha solo com doze fases
 
 COMO ABRIR
 Extraia todo o ZIP para uma pasta. Abra index.html no navegador.
@@ -81,24 +81,42 @@ Um pulso na torre indicada pela seta derruba o escudo do Rei. Acerte-o com
 uma explosão. O escudo volta e a outra torre recebe a seta. Após três golpes
 o portal se abre. Enquanto isso, saia das casas marcadas antes do raio cair.
 
+CIDADE DOS PORTAIS
+No menu Escolher fase, abra a fase 11. A mira verde indica a posição oposta
+à de Pipo. Use E, L, X do controle ou toque na bomba roxa. Uma cruz vermelha
+avisa que a casa está bloqueada. Mude de posição e tente novamente.
+A Bomba Espelho tem alcance de duas casas e explode após 1,6 segundo. Ela
+recarrega em três segundos e não usa uma vaga das bombas comuns. Os dois
+tipos causam dano e podem disparar um ao outro. Só a explosão espelhada
+acende os selos rosa. Quando os três ficarem verdes, atravesse o portão no
+centro. Abra caminho pelas caixas até a saída no canto superior direito.
+
+REI DO CAOS
+Quando a seta dourada estiver à direita do Rei, fique à esquerda para
+posicionar a Bomba Espelho no alvo. Troque de lado para o segundo golpe.
+Com a coroa quebrada, use a bomba comum primeiro à direita e depois à
+esquerda. Os atalhos roxos ajudam a fugir das explosões e das chamas.
+A saída recupera o Coração dos Portais e mostra as estrelas conquistadas.
+
 AMULETOS
 Com 2, 4 e 6 estrelas, você libera uma bomba extra, mais alcance e um escudo
-que absorve um golpe, respectivamente. Escolha um amuleto antes de iniciar
+que absorve um golpe, respectivamente. Com 10 estrelas, Passo ligeiro reduz a
+recarga da rolagem de 3 para 1,8 segundo. Escolha um amuleto antes de iniciar
 qualquer fase. Ele será reaplicado quando você reiniciar a fase.
 
 BÔNUS E ESTRELAS
 Corações restauram vida, o ícone azul dá outra bomba simultânea e o laranja
 aumenta o alcance. A explosão também pode acender outra bomba.
 Cada fase dá uma estrela pela vitória, outra por eliminar todos os inimigos
-e outra por terminar sem sofrer dano. Tente conseguir as trinta.
+e outra por terminar sem sofrer dano. Tente conseguir as 36 estrelas.
 
 PROGRESSO
 O navegador guarda as fases liberadas, as melhores pontuações em estrelas, os tempos
-e as preferências de áudio quando permite armazenamento local. Para continuar, use
+e as preferências de áudio e controles quando permite armazenamento local. Para continuar, use
 o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
 andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
 progressos independentes. Se o navegador encontrar os dados anteriores da
-versão 0.4.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+versão 0.5.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
 os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
 uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
 

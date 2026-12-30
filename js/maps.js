@@ -160,6 +160,36 @@ const maps = [
       '.#.#b#.#b#.#.',
       'h...b...b...h'
     ],drops:{'3,0':'power','9,0':'extra','5,2':'life','7,2':'life','2,4':'extra','10,4':'power','4,8':'life','8,8':'life'}
+  },
+  {
+    title:'Cidade dos Portais',zone:'O distrito dos espelhos',
+    intro:'Use E ou a bomba roxa para plantar no lado oposto, onde a mira aparece. Só a Bomba Espelho acende os três selos rosa. Destrua as caixas no caminho e atravesse o portão central.',
+    grid:[
+      '...b..#...K.E',
+      '.#.#.#.#.#.#.',
+      '...b.r#...r.b',
+      'b#.#.###.#.#.',
+      '....b.g.b...K',
+      '.#b#.###.#.#.',
+      'r.....#..b...',
+      '.#.#b###.#.#.',
+      'h..b..#.K...h'
+    ],drops:{'3,0':'power','3,2':'extra','0,3':'life','4,4':'life','2,5':'extra','3,8':'power','8,4':'life','12,2':'life'}
+  },
+  {
+    title:'Rei do Caos',zone:'O Coração dos Portais',
+    intro:'Acerte cada lado dourado com a Bomba Espelho. Quando a coroa quebrar, acerte os lados indicados com bombas comuns. Os portais violetas ligam os lados da arena.',
+    grid:[
+      '...b..r..b..E',
+      '.#.#.#.#.#.#.',
+      '.....b.b.....',
+      '.#.#.BBB.#.#.',
+      '..p..BBB..p..',
+      '.#.#.....#.#.',
+      '....b.r.b....',
+      '.#.#.#.#.#.#.',
+      'h...b...b...h'
+    ],drops:{'3,0':'power','9,0':'life','5,2':'life','7,2':'extra','4,6':'life','8,6':'life','4,8':'extra','8,8':'power'}
   }
 ];
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];

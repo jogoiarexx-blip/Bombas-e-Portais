@@ -7,13 +7,13 @@ const foeRects=[
  [9,467,135,138],[161,467,145,139],[314,473,151,135],[470,474,141,135]
 ];
 function cel(c,sheet,i,x,y,w,h=w,flip=false,angle=0){
-  const rects=sheet===stormSheet?stormRects:sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
+  const rects=sheet===citySheet?cityRects:sheet===stormSheet?stormRects:sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
   let [u,v,a,b]=rects[i],k=sheet.width/620,f=Math.min(w/a,h/b);
   c.save();c.translate(x,y);if(flip)c.scale(-1,1);if(angle)c.rotate(angle);
   c.drawImage(sheet,u*k,v*k,a*k,b*k,-a*f/2,-b*f/2,a*f,b*f);
   c.restore()
 }
-function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48,75,64][id],w)}
+function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48,75,64,90,80][id],w)}
 function paintHero(c,p,t){
   let x=p.x*100,y=p.y*100;
   const side=p.face===0||p.face===2,left=p.face===2,run=!!p.target;
@@ -46,6 +46,14 @@ function paintMob(c,m,t,w){
   const x=m.x*100,y=m.y*100,left=m.face===2;
   const phase=t+m.phase, frame=Math.floor(phase*(m.type==='a'?10:6))%4;
   let f=frame;
+  if(m.type==='r'){
+    shade(x,y,31);
+    const chase=distance(m,w.player)<3;
+    if(chase)aura(c,x,y,66,'#fc207585');
+    const flap=Math.floor(phase*(chase?10:6))%4;
+    cel(c,citySheet,[4,5,6,5][flap],x,y-13+Math.sin(phase*6)*6,100,91,left,Math.cos(phase*5)*.08);
+    return
+  }
   if(m.type==='n'){
     const stunned=m.frozen>0;
     shade(x,y,29);
@@ -105,13 +113,14 @@ function paintBoss(c,w,t){
   const x=600+(b.flash>0?Math.sin(t*50)*b.flash*12:0);
   shade(600,400,124);
   if(metal) aura(c,x,352,180,b.shield?'#42fcff':'#ff852e');
-  cel(c,w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(metal||w.cold||w.forge||w.storm?0:12)+pose,x,350+lunge+Math.sin(4*t)*4,280,216);
+  if(w.city)aura(c,x,349,164,b.hp>2?'#624ade':'#ea195f');
+  cel(c,w.city?citySheet:w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(metal||w.cold||w.forge||w.storm||w.city?0:12)+(w.city&&b.hp<=2&&pose===0?3:pose),x,350+lunge+Math.sin(4*t)*4,280,216);
   if(b.shield){
     c.save();c.strokeStyle='#91fffc';c.lineWidth=6;c.setLineDash([33,12]);c.lineDashOffset=-t*65;
     oval(c,x,350,145,111,'#73edff38');c.stroke();c.restore()
   }
-  if(w.forge)targetMark(c,b,t);
-  const max=metal||w.forge?4:3;
+  if(w.forge||w.city)targetMark(c,b,t);
+  const max=metal||w.forge||w.city?4:3;
   box(c,518,232,164,24,10,'#0b1f2c');
   for(let i=0;i<b.hp;i++)box(c,524+i*154/max,237,154/max-4,14,5,b.shield?'#54e6ff':'#ff5841')
 }

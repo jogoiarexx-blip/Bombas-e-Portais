@@ -195,3 +195,33 @@ header .actions{gap:5px}
 #stage{width:min(var(--max),calc((100dvh - var(--hud) - 12px)*1.4),calc(68vw - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right))))}
 }
 @media(max-width:375px) and (orientation:portrait){#game{gap:2vh}header .round{width:35px;height:35px}.actions{font-size:10px}#mission{font-size:11px}}
+
+.playing.city #sky{background:radial-gradient(ellipse at 6% 45%,#703467,transparent 60%),radial-gradient(ellipse at 92% 72%,#10515c,transparent 66%),#150e31;filter:none}
+.city #sky:after{display:none}
+.city #sparks i{background:#c0fff3;box-shadow:0 0 12px 3px #7effcf}
+.city #ice{background:linear-gradient(#b66cdf,#44117b);border-color:#84ffdc}
+.city #levelName{color:#8fffd7}
+#panel .chapters button[data-act=start10],#panel .chapters button[data-act=start11]{background:linear-gradient(135deg,#703667,#301946 57%,#184955);border-color:#96ecca}
+@media(min-width:551px) and (min-height:521px){
+#panel:has(.chapters){width:min(730px,95vw)}
+#panel .chapters button{min-height:0;padding:6px 10px;font-size:clamp(13px,2.1vw,16px)}
+.chapters{gap:9px}
+}
+@media(max-width:550px) and (min-height:521px){
+#panel:has(.chapters){padding:14px}
+#panel .chapters button{min-height:0;padding:4px 8px}
+#panel .chapters button .pic{zoom:.77}
+.chapters{gap:8px}
+}
+/* A lista rola separadamente, sem esconder o título ou a saída. */
+#panel:has(.chapters){display:flex;flex-direction:column;overflow:hidden}
+#panel:has(.chapters)>*{flex-shrink:0}
+#panel .chapters{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 5px 9px;scrollbar-color:#5eb8ac #062633;scrollbar-width:thin}
+#panel .chapters button{box-shadow:inset 0 2px 0 #ffffff21,0 3px #06212b;scroll-margin:6px}
+#panel:has(.chapters)>button{margin-top:6px}
+@media(max-width:550px) and (min-height:521px){
+#panel .chapters{gap:6px}
+#panel .chapters button{padding:2px 8px}
+#panel .chapters button small{margin-top:1px}
+#panel:has(.chapters) h1{font-size:26px;margin:6px 0}
+}
