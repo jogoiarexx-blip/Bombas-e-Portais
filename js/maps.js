@@ -220,6 +220,36 @@ const maps = [
       '.#.#.#.#.#.#.',
       'h..b..t..b..h'
     ],drops:{'3,0':'extra','9,0':'life','4,2':'life','8,2':'power','4,6':'power','8,6':'life','3,8':'extra','9,8':'life'}
+  },
+  {
+    title:'Baía das Pérolas',zone:'Recife de Coral',reef:true,
+    intro:'Alinhe-se com uma concha e siga a mira azul. Use E ou a onda para lançar um jato. Exploda as caixas com bombas comuns, recolha as três pérolas e entre no portal.',
+    grid:[
+      '.....S.b....E',
+      '.#.#.#.#b#.#.',
+      '..b....u..b..',
+      'b#.#b#.#.#.#.',
+      '.b..u.b.b...S',
+      '.#b#.#.#.#.#.',
+      '..u..b...b..b',
+      '.#.#.#.#.#.#.',
+      'h..S...b.u..h'
+    ],drops:{'0,3':'life','12,6':'life','2,2':'extra','4,3':'life','8,4':'life','6,4':'power','10,2':'extra','7,8':'life','5,6':'power'}
+  },
+  {
+    title:'Rei da Maré',zone:'Trono de Coral',reef:true,
+    intro:'Use o jato na linha da carapaça dourada. Depois acerte o Rei com uma bomba comum. Repita do outro lado. Fuja das ondas nas casas vermelhas.',
+    grid:[
+      '...b..u..b..E',
+      '.#.#.#.#.#.#.',
+      '..p..b.b..p..',
+      '.#.#.BBB.#.#.',
+      '.....BBB.....',
+      '.#.#.....#.#.',
+      '..b....u..b..',
+      '.#.#.#.#.#.#.',
+      'h...b...b...h'
+    ],drops:{'3,0':'extra','9,0':'life','5,2':'life','7,2':'extra','2,6':'life','10,6':'power','4,8':'extra','8,8':'life'}
   }
 ];
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];

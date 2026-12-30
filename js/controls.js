@@ -33,7 +33,7 @@ function useAction(id,buffer=true){
   if(mode!=='play'||$(id).hidden)return;
   const p=world.player,el=$(id);
   // Somente o fim da recarga aceita antecipação. Nunca repete ao segurar.
-  const wait=id==='plant'?(p.roll?p.roll*.1:world.planted()>=p.max?Math.min(...world.bombs.filter(b=>!b.echo).map(b=>b.ttl)):0):
+  const wait=id==='plant'?(p.roll?p.roll*.1:!world.canPlant()?Math.min(...world.bombs.filter(b=>!b.echo).map(b=>b.ttl)):0):
     id==='roll'?p.cool:world.recharge;
   if(wait>0){
     if(buffer&&wait<=.18)pending.set(id,world.time+.2);

@@ -1,5 +1,5 @@
-BOMBAS & PORTAIS   |   v0.7.0
-Campanha solo com 14 fases
+BOMBAS & PORTAIS   |   v0.8.0
+Campanha solo com 16 fases e 8 chefes
 
 COMO ABRIR
 Extraia todo o ZIP para uma pasta. Abra index.html no navegador.
@@ -10,7 +10,7 @@ CONTROLES
 No teclado, use as setas ou WASD. Espaço ou J coloca a bomba, Shift ou K faz
 o personagem rolar e E ou L usa o especial da fase. Esc ou P pausa. Para virar na
 próxima abertura, mantenha a direção atual e aperte a da curva antes de chegar.
-A rolagem avança até duas casas e recarrega em três segundos.
+A rolagem avança até duas casas e o tempo de recarga depende do personagem.
 
 No celular, toque no direcional para dar um passo ou segure para continuar.
 Use o outro polegar para colocar bombas, rolar ou ativar o especial sem parar
@@ -25,11 +25,18 @@ de amuleto use esquerda e direita, depois desça até Começar.
 O menu de som permite ligar ou desligar música e efeitos separadamente.
 
 PERSONAGENS
-Escolha Pipo ou Luma antes de começar uma fase. Pipo recupera a rolagem em
+Escolha Pipo, Luma ou Teco antes de começar uma fase. Pipo recupera a rolagem em
 3 segundos. Luma é liberada com 12 estrelas ou ao concluir a fase 13.
-Com ela, gelo, pulso elétrico, Bomba Espelho e parada do tempo recarregam 25%
-mais rápido. Nas fases sem recarga especial, ela carrega uma bomba extra.
+Com ela, gelo, pulso elétrico, Bomba Espelho, parada do tempo e jato de água
+levam 25% menos tempo para recarregar. Nas fases sem recarga especial, ela carrega uma bomba extra.
 Sua rolagem leva 4 segundos para recarregar. A escolha é salva ao começar.
+
+Teco é liberado ao terminar a fase 15 ou conquistar 18 estrelas. Quando todas
+as bombas comuns estiverem no chão e aparecer MINI, vá para outra casa e
+aperte o botão de bomba de novo. A minibomba alcança uma casa em cada direção
+e explode após 1,6 segundo. Ela também participa de reações em cadeia.
+Você pode usar uma por vez em qualquer fase. A rolagem de Teco leva 3,5 segundos
+para recarregar.
 
 BOSQUE DOS ESTOPINS
 Procure as três caixas marcadas com cristais azuis. Ponha uma bomba por perto e dobre
@@ -122,17 +129,31 @@ os inimigos e os ataques do chefe por 3 segundos. Os pavios e o fogo continuam
 ativos. A habilidade recarrega em 7 segundos com Pipo ou 5,25 com Luma.
 Os recordes registram o tempo total de jogo, sem contar os menus de pausa.
 
+FASE 15 · BAÍA DAS PÉROLAS
+Entre direto pelo menu Escolher fase. Fique na mesma linha ou coluna de uma
+concha rosa, a até seis casas dela. A mira azul indica qual concha vai abrir.
+Use E ou L, X do controle ou o botão da onda para lançar o jato de água.
+Ele recarrega em 3 segundos com Pipo e Teco ou 2,25 segundos com Luma.
+As caixas bloqueiam o jato. Abra caminho com bombas, desvie das águas-vivas
+e passe sobre cada uma das três pérolas para abrir o portal.
+
+FASE 16 · REI DA MARÉ
+Vença a Baía das Pérolas para enfrentar o caranguejo. Mire o jato no lado
+dourado para derrubar o escudo. Acerte o chefe com uma explosão e troque
+de lado para o próximo jato. Repita até acertar três golpes. Use os atalhos
+roxos para mudar de posição e saia das casas marcadas antes da onda chegar.
+
 AMULETOS
 Com 2, 4 e 6 estrelas, você libera uma bomba extra, mais alcance e um escudo
 que absorve um golpe, respectivamente. Com 10 estrelas, Passo ligeiro reduz a
-recarga da rolagem de 3 para 1,8 segundo com Pipo e de 4 para 2,4 segundos com Luma. Escolha um amuleto antes de iniciar
-qualquer fase. Ele será reaplicado quando você reiniciar a fase.
+recarga da rolagem para 1,8 segundo com Pipo, 2,4 segundos com Luma e 2,1 segundos
+com Teco. Escolha um amuleto antes de iniciar qualquer fase. Ele será reaplicado quando você reiniciar a fase.
 
 BÔNUS E ESTRELAS
 Corações restauram vida, o ícone azul dá outra bomba simultânea e o laranja
 aumenta o alcance. A explosão também pode acender outra bomba.
 Cada fase dá uma estrela pela vitória, outra por eliminar todos os inimigos
-e outra por terminar sem sofrer dano. Tente conseguir as 42 estrelas.
+e outra por terminar sem sofrer dano. Tente conseguir as 48 estrelas.
 
 PROGRESSO
 O navegador guarda as fases liberadas, as melhores pontuações em estrelas, os tempos
@@ -140,7 +161,7 @@ e as preferências de personagem, áudio e controles quando permite armazenament
 o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
 andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
 progressos independentes. Se o navegador encontrar os dados anteriores da
-versão 0.6.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+versão 0.7.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
 os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
 uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
 

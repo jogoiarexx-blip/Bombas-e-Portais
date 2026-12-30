@@ -255,3 +255,24 @@ header .actions{gap:5px}
 }
 
 #toast:empty{display:none}
+
+.playing.reef #sky{background:radial-gradient(ellipse at 22% 16%,#067b88,transparent 67%),radial-gradient(ellipse at 96% 30%,#285580,transparent 62%),#041f3b;filter:none}
+.reef #sky:after{display:none}
+.reef #sparks i{box-shadow:0 0 5px #8dfbff;background:transparent;border:1px solid #b7f9ff}
+.reef #ice{background:linear-gradient(#35cde0,#0954b8);border-color:#b6feff}
+.reef #levelName{color:#98fbff}
+#panel .chapters button[data-act=start14],#panel .chapters button[data-act=start15]{background:linear-gradient(150deg,#0b859a,#075170 60%,#193863);border-color:#66f3ef}
+#panel .lineup{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#panel .lineup button{display:flex;flex-direction:column;font-size:14px;gap:2px}
+.locks{color:#ffde8a;font-size:12px;margin-top:6px}
+#miniTag{color:#ffc554}
+#buttons #plant.mini{background:linear-gradient(#ffcb6e,#f9782e)}
+#plant.mini:after{content:"MINI";position:absolute;bottom:5%;font:12px League,sans-serif;color:#251832;background:#fff0b2;border-radius:10px;padding:1px 5px}
+.mirror #plant.mini:after{transform:scaleX(-1)}
+@media(max-height:520px) and (min-width:560px){
+ #panel .lineup button{font-size:12px;gap:1px}
+ #panel .lineup button .pic{zoom:.7}
+ #panel #perk{font-size:11px}
+ #panel .locks{font-size:10px;margin-top:3px}
+ #panel:has(.lineup){align-content:start}
+}

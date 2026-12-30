@@ -29,31 +29,39 @@ const charms=[
   {label:'Passo ligeiro · recarga da rolagem −40%',need:10}
 ];
 const hasLuma=()=>!!save.stars[12]||totalStars()>=12;
+const hasTeco=()=>!!save.stars[14]||totalStars()>=18;
+const heroes=['pipo','luma','teco'];
 function lineup(){
-  return '<div class="lineup"><button data-act="pipo">'+icon(0,42)+'Pipo</button>'+
-    '<button data-act="luma" '+(hasLuma()?'':'disabled')+'>'+icon(124,42)+'Luma</button></div><div id="perk"></div>'
+  return '<div class="lineup">'+heroes.map((name,i)=>{
+    const unlocked=i===0||(i===1?hasLuma():hasTeco());
+    return '<button data-act="'+name+'" '+(unlocked?'':'disabled')+'>'+icon([0,124,156][i],43)+'<span>'+['Pipo','Luma','Teco'][i]+'</span></button>'
+  }).join('')+'</div><div id="perk"></div>'
 }
 function previewHero(id){
-  const luma=!!id&&hasLuma();
-  world.player.luma=luma;
-  for(const name of ['pipo','luma'])$('panel').querySelector('[data-act='+name+']').setAttribute('aria-pressed',String(luma===(name==='luma')));
-  const skill=world.timed||world.city||world.storm||world.cold;
+  const luma=id===1&&hasLuma(),teco=id===2&&hasTeco();
+  const p=world.player;p.luma=luma;p.teco=teco;p.hero=teco?2:luma?1:0;
+  heroes.forEach((name,i)=>$('panel').querySelector('[data-act='+name+']').setAttribute('aria-pressed',String(i===p.hero)));
+  const skill=world.reef||world.timed||world.city||world.storm||world.cold;
   const swift=$('charm').value==='4';
-  const speed=luma?(swift?'2,4':'4'):(swift?'1,8':'3');
-  $('perk').textContent=!hasLuma()?'Libere Luma com 12 estrelas ou vença a fase 13.':
-    (luma?(skill?'Recarga especial 25% menor':'Uma bomba extra')+' · ':'')+'Rolagem em '+speed+' s';
-  $('charm').options[4].textContent='Passo ligeiro · rolagem em '+(luma?'2,4':'1,8')+' s'+(totalStars()<10?' · 10 estrelas':'');
+  const fast=teco?'2,1':luma?'2,4':'1,8';
+  const speed=swift?fast:teco?'3,5':luma?'4':'3';
+  const trait=teco?'Minibomba extra ao atingir o limite':luma?(skill?'Recarga especial 25% menor':'Uma bomba extra'):'';
+  const locks=[];
+  if(!hasLuma())locks.push('Luma · 12 estrelas ou fase 13');
+  if(!hasTeco())locks.push('Teco · 18 estrelas ou fase 15');
+  $('perk').innerHTML=(trait?trait+' · ':'')+'Rolagem em '+speed+' s'+(locks.length?'<div class="locks">'+locks.join('<br>')+'</div>':'');
+  $('charm').options[4].textContent='Passo ligeiro · rolagem em '+fast+' s'+(totalStars()<10?' · 10 estrelas':'');
   view.draw(0)
 }
 function charmMenu(){
-  return '<label class="charm">Amuleto · '+totalStars()+' de 42 estrelas<select id="charm">'+charms.map((a,i)=>{
+  return '<label class="charm">Amuleto · '+totalStars()+' de 48 estrelas<select id="charm">'+charms.map((a,i)=>{
     const locked=totalStars()<a.need;
     return '<option value="'+i+'" '+(locked?'disabled ':i===save.charm?'selected ':'')+'>'+a.label+(locked?' · '+a.need+' estrelas':'')+'</option>'
   }).join('')+'</select></label>'
 }
 function equip(){
   const p=world.player;
-  if(p.luma&&!world.timed&&!world.city&&!world.storm&&!world.cold)p.max++;
+  if(p.luma&&!world.reef&&!world.timed&&!world.city&&!world.storm&&!world.cold)p.max++;
   if(totalStars()<charms[save.charm]?.need)return;
   if(save.charm===1)p.max++;
   if(save.charm===2)p.reach++;
@@ -69,7 +77,7 @@ function wake(){
 }
 function fx(name){
   if(!ac||!save.sfx)return;
-  const pair=({tick:[880,520],timeout:[375,55],glass:[680,1580],halt:[890,135],place:[240,90],boom:[120,29],hurt:[260,50],kill:[470,100],strike:[170,44],gem:[710,1220],life:[450,910],dash:[180,640],open:[590,1310],won:[570,1150],lost:[300,75],warn:[420,280],roots:[115,43],power:[430,850],extra:[520,810],click:[420,610],warp:[310,940],solar:[520,1400],unshield:[1050,230],blocked:[220,145],gate:[190,330],chill:[920,430],bridge:[490,1500],bird:[700,1600],guard:[230,660],stove:[320,820],armor:[240,95],shieldUp:[180,650],pulse:[1200,160],beacon:[480,1600],mirror:[930,310],seal:[660,1360],crown:[320,60],obstructed:[240,110]})[name];
+  const pair=({mini:[480,165],shell:[380,1380],crack:[230,60],pearl:[740,1590],lineUp:[215,130],tick:[880,520],timeout:[375,55],glass:[680,1580],halt:[890,135],place:[240,90],boom:[120,29],hurt:[260,50],kill:[470,100],strike:[170,44],gem:[710,1220],life:[450,910],dash:[180,640],open:[590,1310],won:[570,1150],lost:[300,75],warn:[420,280],roots:[115,43],power:[430,850],extra:[520,810],click:[420,610],warp:[310,940],solar:[520,1400],unshield:[1050,230],blocked:[220,145],gate:[190,330],chill:[920,430],bridge:[490,1500],bird:[700,1600],guard:[230,660],stove:[320,820],armor:[240,95],shieldUp:[180,650],pulse:[1200,160],beacon:[480,1600],mirror:[930,310],seal:[660,1360],crown:[320,60],obstructed:[240,110]})[name];
   if(!pair)return;
   const start=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain(),heavy=['boom','roots','strike'].includes(name),dur=heavy?.38:name==='won'||name==='lost'?.52:.17;
   osc.type=heavy?'triangle':'sine';osc.frequency.setValueAtTime(pair[0],start);osc.frequency.exponentialRampToValueAtTime(pair[1],start+dur);
@@ -95,16 +103,16 @@ function hide(){
   document.activeElement.blur();$('veil').hidden=true;music.volume=.27
 }
 function home(){
-  hide();clearKeys();mode='home';world=view=null;document.body.classList.remove('playing','sand','temple','winter','forge','storm','city','timed');track(0);
+  hide();clearKeys();mode='home';world=view=null;document.body.classList.remove('playing','sand','temple','winter','forge','storm','city','timed','reef');track(0);
   $('menu').hidden=$('tools').hidden=false;$('game').hidden=true;
   $('go').querySelector('span').textContent=nextStage()?'Continuar':'Jogar';
   soundIcon()
 }
 function stars(n){return '<div class="stars">'+[1,2,3].map(k=>icon(13,k===2?56:42,k>n)).join('')+'</div>'}
 function levels(){
-  dialog('levels','<small>'+totalStars()+' / 42 estrelas</small><h1>Escolher fase</h1><div class="chapters">'+maps.map((l,i)=>{
+  dialog('levels','<small>'+totalStars()+' / 48 estrelas</small><h1>Escolher fase</h1><div class="chapters">'+maps.map((l,i)=>{
     let locked=!unlocked(i),best=save.best[i];
-    return '<button '+(locked?'disabled':'')+' data-act="start'+i+'">'+stageIcon(i,48)+'<div>'+stageNumber(i)+' · '+l.title+'<small>'+(locked?'Conclua a fase '+i:best?save.stars[i]+' / 3 estrelas · '+clock(best):i===12?'Novo desafio':'Disponível')+'</small></div></button>'
+    return '<button '+(locked?'disabled':'')+' data-act="start'+i+'">'+stageIcon(i,48)+'<div>'+stageNumber(i)+' · '+l.title+'<small>'+(locked?'Conclua a fase '+i:best?save.stars[i]+' / 3 estrelas · '+clock(best):i===14?'Novo capítulo':'Disponível')+'</small></div></button>'
   }).join('')+'</div>'+button('home','Voltar'))
 }
 function help(){
@@ -119,6 +127,8 @@ function help(){
     [92,'Na Cidade dos Portais, <b>E</b> coloca a Bomba Espelho na mira do lado oposto. Uma cruz indica destino bloqueado. A explosão também pode atingir Pipo.'],
     [107,'Nos desafios, <b>E</b> para o relógio e os inimigos por 3 segundos. Os pavios e as explosões continuam ativos. Cada ampulheta dá 6 segundos.'],
     [124,'Libere Luma com 12 estrelas ou ao vencer a fase 13. Ela troca parte da agilidade de Pipo por uma recarga especial mais rápida ou uma bomba extra.'],
+    [141,'Use <b>E</b> ou o botão de onda quando aparecer a mira azul. O jato alcança seis casas em linha reta. Caixas e paredes bloqueiam a água.'],
+    [156,'Teco ganha uma minibomba quando todas as bombas comuns estão em uso. Aperte o botão de bomba de novo em outra casa. A minibomba alcança uma casa em cada direção.'],
     [14,'Corações curam. O bônus azul dá outra bomba e o laranja aumenta o alcance.'],
     [12,'Entre no portal aberto. Ganhe estrelas por concluir, eliminar todos os inimigos e não sofrer dano.']
   ].map(([i,s])=>'<div class="guide">'+icon(i,40)+'<span>'+s+'</span></div>').join('')+button(world?'pause':'home','Voltar',true))
@@ -128,17 +138,18 @@ function start(id){
   $('menu').hidden=$('tools').hidden=true;$('game').hidden=false;document.body.classList.add('playing');document.body.classList.toggle('winter',world.cold);document.body.classList.toggle('forge',world.forge);document.body.classList.toggle('storm',world.storm);
   document.body.classList.toggle('city',world.city);
   document.body.classList.toggle('timed',world.timed);
-  track(world.timed?(world.boss?3:2):world.city?3:world.forge?2:world.cold||world.storm?1:0);
-  $('ice').hidden=$('iceKey').hidden=!(world.cold||world.forge||world.storm||world.city||world.timed);
-  $('ice').innerHTML=icon(world.timed?107:world.city?92:world.storm?76:world.forge?60:44,40)+'<span></span>';
-  $('ice').setAttribute('aria-label',world.timed?'Parar tempo':world.city?'Espelho':world.storm?'Pulso':world.forge?'Detonar bombas':'Bomba de gelo');
-  $('specialName').textContent=world.timed?'Parar tempo':world.city?'Espelho':world.storm?'Pulso':world.forge?'Detonar':'Gelo';
+  document.body.classList.toggle('reef',world.reef);
+  track(world.reef?(world.boss?3:0):world.timed?(world.boss?3:2):world.city?3:world.forge?2:world.cold||world.storm?1:0);
+  $('ice').hidden=$('iceKey').hidden=!(world.cold||world.forge||world.storm||world.city||world.timed||world.reef);
+  $('ice').innerHTML=icon(world.reef?141:world.timed?107:world.city?92:world.storm?76:world.forge?60:44,40)+'<span></span>';
+  $('ice').setAttribute('aria-label',world.reef?'Jato':world.timed?'Parar tempo':world.city?'Espelho':world.storm?'Pulso':world.forge?'Detonar bombas':'Bomba de gelo');
+  $('specialName').textContent=world.reef?'Jato':world.timed?'Parar tempo':world.city?'Espelho':world.storm?'Pulso':world.forge?'Detonar':'Gelo';
   $('iceReady').textContent='';$('ice').classList.remove('waiting');delete $('ice').dataset.left;
   document.body.classList.toggle('sand',id>=2&&id<=3);document.body.classList.toggle('temple',id===3);
   $('levelName').textContent=stageNumber(id)+' · '+world.map.title;
   view.draw(0);hud();
   dialog('intro',stageIcon(id,91)+'<small>Fase '+stageNumber(id)+'</small><h1>'+world.map.title+'</h1><p>'+world.map.intro+'</p>'+lineup()+charmMenu()+button('resume','Começar',true)+button('home','Menu principal'));
-  $('charm').onchange=()=>previewHero(world.player.luma);
+  $('charm').onchange=()=>previewHero(world.player.hero);
   previewHero(save.hero)
 }
 function pause(){
@@ -149,15 +160,16 @@ function settings(){
 }
 function finish(){
   const id=world.id,clean=!world.wounds,all=!world.mobs.length,n=1+Number(clean)+Number(all);
-  const prev=totalStars(),hadLuma=hasLuma();
+  const prev=totalStars(),hadLuma=hasLuma(),hadTeco=hasTeco();
   save.stars[id]=Math.max(n,save.stars[id]);
   save.best[id]=Math.min(world.time,save.best[id]||Infinity);persist();
   const complete=save.stars.every(Boolean);
   const unlockedNow=charms.filter(x=>x.need>prev&&x.need<=totalStars()).map(x=>x.label);
-  dialog('won','<div class="victory">'+icon(id===13?111:id===11?95:world.player.luma?124:3,70)+'</div><small>Fase '+stageNumber(id)+' · '+clock(world.time)+'</small><h1>'+['Clareira salva!','Carvalho vencido!','Caminho aberto!','Templo protegido!','Pinguins a salvo!','Urso Glacial vencido!','Minas a salvo!','Titã derrotado!','Torres acesas!','Rei Trovão vencido!','Selos restaurados!','Rei do Caos vencido!','Oficina a salvo!','Guardião vencido!'][id]+'</h1>'+stars(n)+
+  dialog('won','<div class="victory">'+icon(id===15?143:id===13?111:id===11?95:world.player.teco?156:world.player.luma?124:3,70)+'</div><small>Fase '+stageNumber(id)+' · '+clock(world.time)+'</small><h1>'+['Clareira salva!','Carvalho vencido!','Caminho aberto!','Templo protegido!','Pinguins a salvo!','Urso Glacial vencido!','Minas a salvo!','Titã derrotado!','Torres acesas!','Rei Trovão vencido!','Selos restaurados!','Rei do Caos vencido!','Oficina a salvo!','Guardião vencido!','Pérolas recuperadas!','Rei da Maré vencido!'][id]+'</h1>'+stars(n)+
     '<p>Portal alcançado<br>Inimigos derrotados '+(world.total-world.mobs.length)+' de '+world.total+'<br>Dano recebido '+world.wounds+'</p>'+
-    (id===11?'<p class="prize">Coração dos Portais recuperado!<br>'+save.stars.filter(Boolean).length+' / 14 fases · '+totalStars()+' / 42 estrelas</p>':'')+
-    (complete&&id!==11?'<p class="prize">Campanha concluída · '+totalStars()+' / 42 estrelas</p>':'')+
+    (id===11?'<p class="prize">Coração dos Portais recuperado!<br>'+save.stars.filter(Boolean).length+' / 16 fases · '+totalStars()+' / 48 estrelas</p>':'')+
+    (complete&&id!==11?'<p class="prize">Campanha concluída · '+totalStars()+' / 48 estrelas</p>':'')+
+    (!hadTeco&&hasTeco()?'<div class="reward">'+icon(156,54)+'<div>Teco desbloqueado!<br><span>Experimente a minibomba em qualquer fase.</span></div></div>':'')+
     (!hadLuma&&hasLuma()?'<div class="reward">'+icon(124,54)+'<div>Luma desbloqueada!<br><span>Escolha a engenheira em qualquer fase.</span></div></div>':'')+
     (id===13?'<p class="prize">Desafios do relógio concluídos!</p>':'')+
     (unlockedNow.length?'<p class="prize">Novo amuleto · '+unlockedNow.join(' e ')+'</p>':'')+
@@ -166,7 +178,7 @@ function finish(){
 }
 function eventFX(name,t){
   fx(name);view.burst(name,t);
-  const words={glass:'Ampulheta · +6 s',halt:'Tempo parado!',seal:'Selo aceso!',obstructed:'Mira bloqueada',onlyEcho:'Use a Bomba Espelho!',aim:'Espelho no lado dourado!',ordinary:'Bomba comum no alvo!',crown:'Agora use bombas comuns!',open:'Portal aberto ↗',gem:'Cristal coletado!',life:'+1 vida',power:'+1 de alcance',extra:'+1 bomba',hurt:'Você perdeu uma vida!',guard:'Escudo usado!',bird:'Pinguim salvo!',bridge:'Ponte de gelo!',stove:'Fornalha apagada!',armor:'Acerte o lado dourado!',dormant:'Fornalha inativa',shieldUp:'Apague as fornalhas!',beacon:'Torre acesa!',strike:world.timed?'Guardião atingido!':world.city?'Golpe no Rei do Caos!':world.storm?'Rei atingido!':world.forge?'Titã atingido!':world.id===5?'Armadura restaurada!':world.id===3?'Golpe no Escaravelho!':'Acertou o Carvalho!',solar:world.id===2?'Passagem aberta!':'Disco ativado!',blocked:world.timed?'Pare o tempo primeiro!':world.storm?'Use o pulso na torre!':world.forge?'Apague as fornalhas!':world.cold?'Use gelo perto do urso!':'Ative os dois discos!',unshield:world.cold?'Use a bomba comum!':'Escudo desativado!'};
+  const words={shell:'Concha aberta!',pearl:'Pérola coletada!',crack:'Agora use a bomba!',useJet:'Use o jato de água!',useBomb:'Use uma bomba!',lineUp:'Alinhe a mira azul!',mini:'Minibomba!',glass:'Ampulheta · +6 s',halt:'Tempo parado!',seal:'Selo aceso!',obstructed:'Mira bloqueada',onlyEcho:'Use a Bomba Espelho!',aim:'Espelho no lado dourado!',ordinary:'Bomba comum no alvo!',crown:'Agora use bombas comuns!',open:'Portal aberto ↗',gem:'Cristal coletado!',life:'+1 vida',power:'+1 de alcance',extra:'+1 bomba',hurt:'Você perdeu uma vida!',guard:'Escudo usado!',bird:'Pinguim salvo!',bridge:'Ponte de gelo!',stove:'Fornalha apagada!',armor:'Acerte o lado dourado!',dormant:'Fornalha inativa',shieldUp:'Apague as fornalhas!',beacon:'Torre acesa!',strike:world.reef?'Golpe no Rei da Maré!':world.timed?'Guardião atingido!':world.city?'Golpe no Rei do Caos!':world.storm?'Rei atingido!':world.forge?'Titã atingido!':world.id===5?'Armadura restaurada!':world.id===3?'Golpe no Escaravelho!':'Acertou o Carvalho!',solar:world.id===2?'Passagem aberta!':'Disco ativado!',blocked:world.timed?'Pare o tempo primeiro!':world.storm?'Use o pulso na torre!':world.forge?'Apague as fornalhas!':world.cold?'Use gelo perto do urso!':'Ative os dois discos!',unshield:world.cold?'Use a bomba comum!':'Escudo desativado!'};
   if(words[name]){$('toast').textContent=words[name];toastEnd=world.time+(name==='open'?2.6:1.1)}
   if(name==='timeout')dialog('lost',icon(107,72)+'<h1>Tempo esgotado</h1><p>'+(world.open?'O portal já estava aberto. Corra até ele antes de o relógio zerar!':world.boss?'Plante a bomba e só então pare o tempo. Fuja enquanto o pavio queima.':'Pegue as ampulhetas assim que as chamas sumirem. Cada uma vale seis segundos.')+'</p>'+button('retry','Tentar de novo',true)+button('home','Menu principal'));
   if(name==='lost')dialog('lost',icon(14,64,true)+'<h1>Sem vidas</h1><p>'+ (world.id===2?'Ao ver a cauda subir, saia do corredor. O escorpião ataca em linha reta.':world.boss?'Role para fora das casas vermelhas.':'Após colocar a bomba, dobre a esquina para se proteger.')+'</p>'+button('retry','Tentar de novo',true)+button('home','Menu principal'));
@@ -181,6 +193,8 @@ function objective(w){
     case 2:case 3:return !b||b.shield?'Discos · '+w.lit+' / '+w.discs.length:'Escaravelho · '+b.hp+' / 4';
     case 4:return 'Pinguins · '+w.rescued+' / 3';
     case 5:return (b.shield?'Use gelo':'Ataque')+' · '+b.hp+' / 3';
+    case 14:return 'Pérolas · '+w.pearls+' / 3';
+    case 15:return (b.shield?(b.weak===5?'Jato à esq.':'Jato à dir.'):'Bomba')+' · '+b.hp+' / 3';
     case 12:return 'Ampulhetas · '+w.glasses+' / 4';
     case 13:return (b.shield?'Escudo':'Ataque')+' · '+b.hp+' / 3';
     case 10:return 'Selos · '+w.lit+' / 3';
@@ -191,7 +205,7 @@ function objective(w){
   }
 }
 function hud(){
-  let p=world.player,small=innerWidth<580||innerHeight<540,stamp=[p.hp,p.max,p.reach,p.guard,world.glasses,world.rescued,world.out,world.boss?.shield,world.gems,world.lit,world.boss?.hp,small,world.open].join();
+  let p=world.player,small=innerWidth<580||innerHeight<540,stamp=[p.hp,p.max,p.reach,p.guard,p.hero,world.pearls,world.glasses,world.rescued,world.out,world.boss?.shield,world.gems,world.lit,world.boss?.hp,small,world.open].join();
   if(stamp!==lastHUD){
     let size=small?17:25;
     $('hearts').innerHTML=[1,2,3].map(n=>icon(14,size,n>p.hp)).join('');
@@ -206,11 +220,17 @@ function hud(){
   time.classList.toggle('heldTime',world.stopped>0);
   const now=clock(world.timed?Math.ceil(world.remaining):world.time);if($('time').textContent!==now)$('time').textContent=now;
   const ice=Math.ceil(world.recharge);
-  if((world.cold||world.storm||world.city||world.timed)&&$('ice').dataset.left!==String(ice)){
+  if((world.cold||world.storm||world.city||world.timed||world.reef)&&$('ice').dataset.left!==String(ice)){
     $('ice').dataset.left=ice;$('ice').classList.toggle('waiting',!!ice);
     $('ice').querySelector('span').textContent=ice||'';$('iceReady').textContent=ice?ice+'s':''
   }
-  const available=world.planted()<p.max;
+  const available=world.canPlant();
+  const mini=!!(p.teco&&available&&world.planted()>=p.max);
+  if($('plant').classList.contains('mini')!==mini){
+    $('plant').classList.toggle('mini',mini);
+    $('plant').setAttribute('aria-label',mini?'Minibomba':'Bomba')
+  }
+  $('miniTag').hidden=!mini;
   $('plant').classList.toggle('waiting',!available);
   if(world.forge)$('ice').classList.toggle('waiting',!world.bombs.length);
   const cd=Math.ceil(p.cool);
@@ -228,8 +248,8 @@ function act(action){
     case 'help':help();break;
     
     
-    case 'luma':case 'pipo':if(mode==='intro')previewHero(action==='luma');break;
-    case 'resume':if(mode==='intro'){save.hero=Number(world.player.luma);save.charm=Number($('charm').value);persist();equip()}hide();clearKeys();mode='play';break;
+    case 'teco':case 'luma':case 'pipo':if(mode==='intro')previewHero(heroes.indexOf(action));break;
+    case 'resume':if(mode==='intro'){save.hero=world.player.hero;save.charm=Number($('charm').value);persist();equip()}hide();clearKeys();mode='play';break;
     case 'pause':pause();break;
     case 'retry':start(world.id);break;
     case 'controls':controls();break;
@@ -262,6 +282,8 @@ function loop(now){
 }
 function boot(){
   applyLayout();
+  document.documentElement.style.setProperty('--reef-sheet','url('+reefSheet.src+')');
+  document.documentElement.style.setProperty('--teco-sheet','url('+tecoSheet.src+')');
   document.documentElement.style.setProperty('--chrono-sheet','url('+chronoSheet.src+')');
   document.documentElement.style.setProperty('--luma-sheet','url('+lumaSheet.src+')');
   document.documentElement.style.setProperty('--city-sheet','url('+citySheet.src+')');
@@ -277,7 +299,7 @@ function boot(){
   }
   $('loading').hidden=true;home();requestAnimationFrame(loop)
 };
-const textures=[[lumaSheet,'assets/luma.webp'],[chronoSheet,'assets/horas.webp'],[citySheet,'assets/cidade.webp'],[stormSheet,'assets/torre.webp'],[atlas,'assets/atlas.webp'],[heroSheet,'assets/pipo.webp'],[enemySheet,'assets/inimigos.webp'],[sunSheet,'assets/deserto.webp'],[snowSheet,'assets/geleira.webp'],[forgeSheet,'assets/forja.webp']];
+const textures=[[reefSheet,'assets/recife.webp'],[tecoSheet,'assets/teco.webp'],[lumaSheet,'assets/luma.webp'],[chronoSheet,'assets/horas.webp'],[citySheet,'assets/cidade.webp'],[stormSheet,'assets/torre.webp'],[atlas,'assets/atlas.webp'],[heroSheet,'assets/pipo.webp'],[enemySheet,'assets/inimigos.webp'],[sunSheet,'assets/deserto.webp'],[snowSheet,'assets/geleira.webp'],[forgeSheet,'assets/forja.webp']];
 Promise.all(textures.map(([img,url])=>new Promise((resolve,reject)=>{
   img.onload=resolve;img.onerror=reject;img.src=url
 }))).then(boot,()=>{$('loading').textContent='Extraia toda a pasta do jogo e abra o index.html.'});

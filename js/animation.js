@@ -7,16 +7,16 @@ const foeRects=[
  [9,467,135,138],[161,467,145,139],[314,473,151,135],[470,474,141,135]
 ];
 function cel(c,sheet,i,x,y,w,h=w,flip=false,angle=0){
-  const rects=sheet===chronoSheet?chronoRects:sheet===lumaSheet?lumaRects:sheet===citySheet?cityRects:sheet===stormSheet?stormRects:sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
+  const rects=sheet===tecoSheet?tecoRects:sheet===reefSheet?reefRects:sheet===chronoSheet?chronoRects:sheet===lumaSheet?lumaRects:sheet===citySheet?cityRects:sheet===stormSheet?stormRects:sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
   let [u,v,a,b]=rects[i],k=sheet.width/620,f=Math.min(w/a,h/b);
   c.save();c.translate(x,y);if(flip)c.scale(-1,1);if(angle)c.rotate(angle);
   c.drawImage(sheet,u*k,v*k,a*k,b*k,-a*f/2,-b*f/2,a*f,b*f);
   c.restore()
 }
-function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48,75,64,90,80,106,96][id],w)}
+function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48,75,64,90,80,106,96,139,128][id],w)}
 function paintHero(c,p,t){
   let x=p.x*100,y=p.y*100;
-  const sheet=p.luma?lumaSheet:heroSheet;
+  const sheet=p.teco?tecoSheet:p.luma?lumaSheet:heroSheet;
   const side=p.face===0||p.face===2,left=p.face===2,run=!!p.target;
   const beat=p.stride*2,pose=Math.floor(beat)%4;
   const step=run?Math.abs(Math.sin(beat*Math.PI/2)):0;
@@ -37,7 +37,7 @@ function paintHero(c,p,t){
     cel(c,sheet,frame,x,y-11-5*step,side?118:108,110,left)
   }else{
     const breath=Math.sin(t*3.6);
-    if(p.luma)cel(c,sheet,p.face===3?9:side?1:12,x,y-11+breath*2,114,114,left);
+    if(p.luma||p.teco)cel(c,sheet,p.face===3?9:side?1:12,x,y-11+breath*2,114,114,left);
     else if(p.face!==3&&p.still>.32&&t%3.9>3.72)cel(c,sheet,12,x,y-10,106,109);
     else if(side&&p.still<.32)cel(c,sheet,1,x,y-9+breath*2,113,108,left);
     else sprite(c,p.face===3?2:0,x,y-10+breath*2,108,110-breath*3)
@@ -48,6 +48,11 @@ function paintMob(c,m,t,w){
   const x=m.x*100,y=m.y*100,left=m.face===2;
   const phase=t+m.phase, frame=Math.floor(phase*(m.type==='a'?10:6))%4;
   let f=frame;
+  if(m.type==='u'){
+    shade(x,y,30);aura(c,x,y,56,'#ac48ff87');
+    cel(c,reefSheet,[4,5,6,5][frame],x,y-16+Math.sin(phase*6)*8,95,92,left,.09*Math.cos(phase*6));
+    return
+  }
   if(m.type==='t'){
     const spring=Math.cos(3*t+m.phase)>.6;
     shade(x,y,36);
@@ -123,7 +128,7 @@ function paintBoss(c,w,t){
   shade(600,400,124);
   if(metal) aura(c,x,352,180,b.shield?'#42fcff':'#ff852e');
   if(w.city)aura(c,x,349,164,b.hp>2?'#624ade':'#ea195f');
-  cel(c,w.timed?chronoSheet:w.city?citySheet:w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(metal||w.cold||w.forge||w.storm||w.city||w.timed?0:12)+(w.city&&b.hp<=2&&pose===0?3:pose),x,350+lunge+Math.sin(4*t)*4,280,216);
+  cel(c,w.reef?reefSheet:w.timed?chronoSheet:w.city?citySheet:w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(metal||w.cold||w.forge||w.storm||w.city||w.timed||w.reef?0:12)+(w.city&&b.hp<=2&&pose===0?3:pose),x,350+lunge+Math.sin(4*t)*4,280,216);
   if(b.shield){
     c.save();c.strokeStyle='#91fffc';c.lineWidth=6;c.setLineDash([33,12]);c.lineDashOffset=-t*65;
     oval(c,x,350,145,111,'#73edff38');c.stroke();c.restore()
@@ -132,6 +137,7 @@ function paintBoss(c,w,t){
     c.save();c.strokeStyle='#afffed';c.lineWidth=8;
     c.beginPath();c.arc(600,350,129,-Math.PI/2,tau*w.stopped/3-Math.PI/2);c.stroke();c.restore()
   }
+  if(w.reef&&b.shield)targetMark(c,{weak:b.weak},t);
   if(w.forge||w.city)targetMark(c,b,t);
   const max=metal||w.forge||w.city?4:3;
   box(c,518,232,164,24,10,'#0b1f2c');
