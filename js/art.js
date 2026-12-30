@@ -12,9 +12,9 @@ function sprite(c,i,x,y,w,h=w,rot=0,flip=false){
   c.drawImage(atlas,sx*2,sy*2,sw*2,sh*2,-sw*ratio/2,-sh*ratio/2,sw*ratio,sh*ratio);c.restore()
 }
 function icon(i,w,dim=false){
-  const teco=i>=144,reef=i>=128,bunny=i>=112,chrono=i>=96,city=i>=80,storm=i>=64,forge=i>=48,ice=i>=32,desert=i>=16;
-  const [sx,sy,sw,sh]=teco?tecoRects[i-144]:reef?reefRects[i-128]:bunny?lumaRects[i-112]:chrono?chronoRects[i-96]:city?cityRects[i-80]:storm?stormRects[i-64]:forge?forgeRects[i-48]:ice?snowRects[i-32]:desert?sunRects[i-16]:frames[i],k=w/Math.max(sw,sh);
-  const skin=teco?'background-image:var(--teco-sheet);':reef?'background-image:var(--reef-sheet);':bunny?'background-image:var(--luma-sheet);':chrono?'background-image:var(--chrono-sheet);':city?'background-image:var(--city-sheet);':storm?'background-image:var(--storm-sheet);':forge?'background-image:var(--forge-sheet);':ice?'background-image:var(--snow-sheet);':desert?'background-image:var(--sun-sheet);':'';
+  const wind=i>=160,teco=i>=144,reef=i>=128,bunny=i>=112,chrono=i>=96,city=i>=80,storm=i>=64,forge=i>=48,ice=i>=32,desert=i>=16;
+  const [sx,sy,sw,sh]=wind?windRects[i-160]:teco?tecoRects[i-144]:reef?reefRects[i-128]:bunny?lumaRects[i-112]:chrono?chronoRects[i-96]:city?cityRects[i-80]:storm?stormRects[i-64]:forge?forgeRects[i-48]:ice?snowRects[i-32]:desert?sunRects[i-16]:frames[i],k=w/Math.max(sw,sh);
+  const skin=wind?'background-image:var(--wind-sheet);':teco?'background-image:var(--teco-sheet);':reef?'background-image:var(--reef-sheet);':bunny?'background-image:var(--luma-sheet);':chrono?'background-image:var(--chrono-sheet);':city?'background-image:var(--city-sheet);':storm?'background-image:var(--storm-sheet);':forge?'background-image:var(--forge-sheet);':ice?'background-image:var(--snow-sheet);':desert?'background-image:var(--sun-sheet);':'';
   return '<i aria-hidden="true" class="pic '+(dim?'dim':'')+'" style="'+skin+'width:'+sw*k+'px;height:'+sh*k+'px;background-size:'+(desert?620:600)*k+'px;background-position:'+(-sx*k)+'px '+(-sy*k)+'px"></i>'
 }
 function oval(c,x,y,w,h,color,angle=0){
@@ -31,6 +31,7 @@ function surface(w){
   const layer=document.createElement('canvas');layer.width=1400;layer.height=1000;
   const c=layer.getContext('2d'),night=w.id;
   let seed=342;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  if(w.wind){windFloor(c,w,rand);return layer}
   if(w.reef){reefFloor(c,w,rand);return layer}
   if(w.timed){chronoFloor(c,w,rand);return layer}
   if(w.city){cityFloor(c,w,rand);return layer}
@@ -82,7 +83,7 @@ class View{
   burst(name,t){
     if(name==='kill')this.defeated.push({...t,age:0});
     if(name==='fall')this.defeated.push({boss:true,age:0});
-    let colors={shell:'#67fafd',crack:'#b1f4ff',pearl:'#fff4bf',mini:'#ffe896',glass:'#ffdc56',halt:'#5cffff',seal:'#4bfcca',mirror:'#57fbff',crown:'#ffc22f',beacon:'#fff71d',pulse:'#78eaff',stove:'#77ffb3',shieldUp:'#52ddff',armor:'#ffe855',guard:'#ffe355',bird:'#ffda36',chill:'#7fffff',bridge:'#adffff',gate:'#ffd284',solar:'#48ffed',unshield:'#65ffec',blocked:'#69e8ff',wood:'#ffb63a',boom:'#ffea65',fall:'#ff9234',kill:'#ffb6e6',strike:'#fff36b',gem:'#84ffff',life:'#ff5766',open:'#aeffdd',warp:'#d998ff',hurt:'#ff6647',dash:'#deffec',extra:'#ffffff',power:'#ffda62'};
+    let colors={gust:"#77ffdd",lantern:"#ffd537",shell:'#67fafd',crack:'#b1f4ff',pearl:'#fff4bf',mini:'#ffe896',glass:'#ffdc56',halt:'#5cffff',seal:'#4bfcca',mirror:'#57fbff',crown:'#ffc22f',beacon:'#fff71d',pulse:'#78eaff',stove:'#77ffb3',shieldUp:'#52ddff',armor:'#ffe855',guard:'#ffe355',bird:'#ffda36',chill:'#7fffff',bridge:'#adffff',gate:'#ffd284',solar:'#48ffed',unshield:'#65ffec',blocked:'#69e8ff',wood:'#ffb63a',boom:'#ffea65',fall:'#ff9234',kill:'#ffb6e6',strike:'#fff36b',gem:'#84ffff',life:'#ff5766',open:'#aeffdd',warp:'#d998ff',hurt:'#ff6647',dash:'#deffec',extra:'#ffffff',power:'#ffda62'};
     if(!colors[name])return;
     if(['boom','hurt','strike','fall'].includes(name))this.shake=name==='boom'?5:9;
     const count=name==='fall'?75:name==='dash'?5:17;
@@ -96,11 +97,11 @@ class View{
     c.save();c.drawImage(this.ground,0,0);c.translate(100,100);
     this.shake=Math.max(0,this.shake-dt*30);
     board.style.transform=this.shake?'translate('+Math.sin(t*140)*this.shake*.55+'px,'+Math.cos(t*97)*this.shake*.4+'px)':'';
-    if(w.reef)reefTiles(c,w,t);else if(w.timed)chronoEdges(c,w);else if(w.city)cityTiles(c,w,t);else if(w.storm)stormTiles(c,w,t);else if(w.forge)forgeTiles(c,w,t);else if(w.cold)iceWater(c,w,t);else if(w.id>=2)solarTiles(c,w,t);
+    if(w.wind)windTiles(c,w,t);else if(w.reef)reefTiles(c,w,t);else if(w.timed)chronoEdges(c,w);else if(w.city)cityTiles(c,w,t);else if(w.storm)stormTiles(c,w,t);else if(w.forge)forgeTiles(c,w,t);else if(w.cold)iceWater(c,w,t);else if(w.id>=2)solarTiles(c,w,t);
     for(let y=0;y<H;y++)for(let x=0;x<W;x++){
       const cell=w.tile(x,y);
       if(cell!=='b'&&cell!=='c'&&cell!=='k'&&cell!=='G')continue;
-      let u=x*100,v=y*100;shade(u,v,47);if(w.reef)cel(c,reefSheet,9,u,v-3,101);else if(w.timed){
+      let u=x*100,v=y*100;shade(u,v,47);if(w.wind)cel(c,windSheet,9,u,v-3,100);else if(w.reef)cel(c,reefSheet,9,u,v-3,101);else if(w.timed){
         cel(c,chronoSheet,9,u,v-4,99);
         if(cell==='G'){
           aura(c,u,v,84,'#01f7af');oval(c,u,v,33,36,'#0d2629');cel(c,chronoSheet,10,u,v-4,60,72)
@@ -144,7 +145,7 @@ class View{
         if(b.warning>0){
           box(c,x-46,y-46,92,92,8,Math.sin(t*16)>0?'#ff304643':'#ffab3e40');
           c.fillStyle='#fff4ca';c.textAlign='center';c.font='56px League';c.fillText('!',x,y+18)
-        }else if(w.reef){cel(c,reefSheet,13,x,y-6+Math.sin(t*12)*7,110,111)}else if(w.timed){cel(c,chronoSheet,13,x,y,92,92,false,w.gearTime*7)}else if(w.city){cel(c,citySheet,13,x,y-9,99,111)}else if(w.storm){cel(c,stormSheet,13,x,y-10,104,110)}else if(w.forge){cel(c,forgeSheet,13,x,y-11,105,112)}else if(w.cold){cel(c,snowSheet,13,x,y-10,100,110)}else if(w.id===3){
+        }else if(w.wind){cel(c,windSheet,13,x,y-7+7*Math.sin(t*21),97,103,false,.14*Math.cos(t*20))}else if(w.reef){cel(c,reefSheet,13,x,y-6+Math.sin(t*12)*7,110,111)}else if(w.timed){cel(c,chronoSheet,13,x,y,92,92,false,w.gearTime*7)}else if(w.city){cel(c,citySheet,13,x,y-9,99,111)}else if(w.storm){cel(c,stormSheet,13,x,y-10,104,110)}else if(w.forge){cel(c,forgeSheet,13,x,y-11,105,112)}else if(w.cold){cel(c,snowSheet,13,x,y-10,100,110)}else if(w.id===3){
           cel(c,sunSheet,14,x,y,93,93,false,t*9)
         }else{
           for(let i=-1;i<=1;i++){
@@ -161,9 +162,16 @@ class View{
         oval(c,u,v,7,7,'#ffed94')
       }
       if(bomb.slide)x-=100*bomb.slide*Math.max(0,1-(t-bomb.slidAt)/.15);
+      if(bomb.swept!=null){
+        const f=bomb.flight||bomb.trail;
+        const slide=Math.max(0,1-(t-bomb.swept)/.085);
+        x-=f.dx*100*slide;y-=f.dy*100*slide;
+        if(slide||bomb.flight)cel(c,windSheet,12,x-f.dx*42,y-f.dy*42,91,86,f.dx<0,f.dy*Math.PI/2);
+        aura(c,x,y,89,'#52ffce')
+      }
       shade(x,y);aura(c,x,y,65,'#ff913d');
       const size=(bomb.mini?51:78)+7*Math.sin(t*(bomb.ttl<.8?30:13));
-      if(w.reef)cel(c,reefSheet,12,x,y,size+9);else if(w.timed)cel(c,chronoSheet,12,x,y,size+7);else if(bomb.echo)cel(c,citySheet,12,x,y,size+9);else if(w.forge)cel(c,forgeSheet,12,x,y,size,size);else sprite(c,7,x,y,size);
+      if(w.festivalSkin&&!bomb.echo)cel(c,windSheet,14,x,y,size+10);else if(w.reef)cel(c,reefSheet,12,x,y,size+9);else if(w.timed)cel(c,chronoSheet,12,x,y,size+7);else if(bomb.echo)cel(c,citySheet,12,x,y,size+9);else if(w.forge)cel(c,forgeSheet,12,x,y,size,size);else sprite(c,7,x,y,size);
       box(c,x-33,y+34,66,9,4,'#310d22');box(c,x-31,y+36,62*bomb.ttl/(bomb.echo||bomb.mini?1.6:2.1),5,3,bomb.echo?'#72ffea':'#ffeb5b')
     }
     for(let m of w.mobs)paintMob(c,m,w.timed?w.gearTime:t,w);
@@ -174,10 +182,10 @@ class View{
       c.save();c.globalAlpha=1-f*f;
       if(m.boss){
         const size=225*(1-f);
-        cel(c,w.reef?reefSheet:w.timed?chronoSheet:w.city?citySheet:w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:w.id===3?sunSheet:enemySheet,w.id>=3?3:15,600,350+45*f,size,size,false,f*3)
+        cel(c,w.wind?windSheet:w.reef?reefSheet:w.timed?chronoSheet:w.city?citySheet:w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:w.id===3?sunSheet:enemySheet,w.id>=3?3:15,600,350+45*f,size,size,false,f*3)
       }else{
         const size=86*(1-f*.64);
-        cel(c,m.type==='u'?reefSheet:m.type==='t'?chronoSheet:m.type==='r'?citySheet:m.type==='n'?stormSheet:m.type==='j'?forgeSheet:m.type==='w'?snowSheet:m.type==='q'?sunSheet:enemySheet,({u:7,t:7,r:7,n:7,j:7,w:7,m:3,s:11,a:6,q:7})[m.type],m.x*100,m.y*100-85*Math.sin(f*Math.PI),size,size,false,f*5)
+        cel(c,m.type==='d'?windSheet:m.type==='u'?reefSheet:m.type==='t'?chronoSheet:m.type==='r'?citySheet:m.type==='n'?stormSheet:m.type==='j'?forgeSheet:m.type==='w'?snowSheet:m.type==='q'?sunSheet:enemySheet,({d:7,u:7,t:7,r:7,n:7,j:7,w:7,m:3,s:11,a:6,q:7})[m.type],m.x*100,m.y*100-85*Math.sin(f*Math.PI),size,size,false,f*5)
       }
       c.restore();return true
     });
@@ -189,6 +197,7 @@ class View{
     }
     let x=p.x*100,y=p.y*100;
     paintHero(c,p,t);
+    if(w.wind)windSight(c,w,t);
     if(w.reef)jetSight(c,w,t);
     if(w.city&&!w.open)mirrorSight(c,w,t);
     if(w.cold)iceEffects(c,w,t);

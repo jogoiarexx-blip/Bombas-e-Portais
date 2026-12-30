@@ -4,6 +4,7 @@ class World {
     this.id=id; this.map=maps[id];this.emit=emit;
     this.player={x:0,y:0,face:1,hp:3,inv:0,roll:0,cool:0,reach:2,max:1,stride:0,still:0,plant:0,hit:0,rolling:0};
     this.time=0;this.wounds=0;this.gems=0;this.open=false;this.done=false;
+    this.wind=!!this.map.wind;this.lamps=[];
     this.reef=!!this.map.reef;this.shells=[];this.pearls=0;this.jet=null;
     this.timed=!!this.map.limit;this.remaining=this.map.limit||0;this.stopped=0;
     this.gearTime=0;this.glasses=0;
@@ -15,18 +16,19 @@ class World {
     this.boss=id%2===1?{hp:id===3||id===7||id===11?4:3,weak:id===11?7:5,shield:this.reef||id===3||id===5||id===9||id===13,flash:0,delay:4.5,warning:0,active:0,areas:[],cycle:0}:null;
     this.grid.forEach((row,y)=>row.forEach((c,x)=>{
       if(c==='>'||c==='<')this.belts.set(keyOf(x,y),{x,y,dx:c==='>'?1:-1});
+      if(c==='L')this.lamps.push({x,y,on:false});
       if(c==='S')this.shells.push({x,y,open:false});
       if(c==='K')this.seals.push({x,y,on:false});
       if(c==='T')this.towers.push({x,y,on:false});
       if(c==='F')this.furnaces.push({x,y,off:false});
       if(c==='v')this.vents.push({x,y,offset:this.vents.length*1.2,heat:0});
-      if('msaqwjnrtu'.includes(c))this.mobs.push({x,y,face:x>6?2:0,type:c,wait:.7,phase:(x+y*3)*.17,wind:0,rush:0,rest:0,frozen:0});
+      if('msaqwjnrtud'.includes(c))this.mobs.push({x,y,face:x>6?2:0,type:c,wait:.7,phase:(x+y*3)*.17,wind:0,rush:0,rest:0,frozen:0});
       if(c==='~')this.water.push({x,y,ice:false});
       if(c==='o')this.discs.push({x,y,on:false});
       if(c==='h')this.items.push({x,y,type:'life'});
       if(c==='p')this.pads.push({x,y});
       if(c==='E')this.exit={x,y};
-      if(!'#bcBg~kFTKGS'.includes(c))row[x]='.';
+      if(!'#bcBg~kFTKGSL'.includes(c))row[x]='.';
     }));
     this.total=this.mobs.length;
   }
@@ -78,6 +80,7 @@ class World {
   }
   cooldown(seconds){this.recharge=seconds*(this.player.luma?.75:1)}
   special(){
+    if(this.wind)return launchWind(this);
     if(this.reef)return waterJet(this);
     if(this.timed)return stopClock(this);
     if(this.city)return mirrorBomb(this);
@@ -186,12 +189,19 @@ class World {
           if(this.boss&&this.out===2){this.boss.shield=false;this.emit('unshield',{x:6,y:4})}
         }
       }
+      if(c==='L')lightLantern(this,b,t);
       if(c==='S')this.emit('useJet',t);
       if(c==='K')lightSeal(this,b,t);
       if(c==='B'){hitBoss=true;if(x===this.boss.weak)weakHit=true}
       this.fire.push({...t,ttl:.43})
     }
     let boss=this.boss;
+    if(hitBoss&&this.wind){
+      const edge=dragonEdge(boss);
+      if(!b.launched||b.x!==edge.x-edge.dx||b.y!==edge.y-edge.dy){
+        this.emit('useWind',edge);return
+      }
+    }
     if(hitBoss&&this.reef&&boss.shield){this.emit('useJet',{x:6,y:4});return}
     if(hitBoss&&this.city&&boss.hp>2&&(!b.echo||!weakHit)){
       this.emit('aim',{x:6,y:4});return
@@ -253,6 +263,11 @@ class World {
           const hand=b.cycle%4;
           const sweep=hand===0?x===6:hand===1?y===4:hand===2?ax===ay:x===t.x||y===t.y;
           inLine=sweep||Math.abs(t.x-x)+Math.abs(t.y-y)<=1||(b.hp===1&&(x+y+b.cycle)%5===0)
+        }
+        if(this.wind){
+          const dx=Math.abs(x-t.x),dy=Math.abs(y-t.y);
+          inLine=b.vertical?dx+dy<=2:dx===dy||dy===0;
+          if(b.hp===1&&((x+2*y+b.cycle)%5===0))inLine=true
         }
         if(this.reef){
           const dx=Math.abs(x-t.x),dy=Math.abs(y-t.y);
@@ -322,7 +337,7 @@ class World {
       }
       this.stepTo(m,d);
     }
-    this.move(m,m.type==='u'?1.18+.73*Math.sin(4*this.time+m.phase):m.type==='t'?(Math.cos(3*this.gearTime+m.phase)>.6?2.75:1.12):m.type==='r'?1.38:m.type==='n'?1.42+.36*Math.cos(this.time*4):m.sprinting?5.1:m.type==='j'?(distance(m,this.player)<3?1.76:1.08):m.type==='w'?1.18+.53*Math.sin(this.time*3+m.phase):m.type==='a'?1.65:m.type==='s'?1.32:1.02,dt);
+    this.move(m,m.type==='d'?(Math.sin(3*this.time+m.phase)>.78?2.65:1.04):m.type==='u'?1.18+.73*Math.sin(4*this.time+m.phase):m.type==='t'?(Math.cos(3*this.gearTime+m.phase)>.6?2.75:1.12):m.type==='r'?1.38:m.type==='n'?1.42+.36*Math.cos(this.time*4):m.sprinting?5.1:m.type==='j'?(distance(m,this.player)<3?1.76:1.08):m.type==='w'?1.18+.53*Math.sin(this.time*3+m.phase):m.type==='a'?1.65:m.type==='s'?1.32:1.02,dt);
     if(!m.target)m.sprinting=false
   }
   tick(dt,dir){
@@ -340,7 +355,8 @@ class World {
       if(--p.roll&&!this.stepTo(p,d))p.roll=0
     }
     this.fire=this.fire.filter(f=>(f.ttl-=dt)>0);
-    if(this.city||this.reef)this.recharge=Math.max(0,this.recharge-dt);
+    if(this.wind)advanceWind(this,dt);
+    if(this.city||this.reef||this.wind)this.recharge=Math.max(0,this.recharge-dt);
     if(this.jet&&(this.jet.age+=dt)>.5)this.jet=null;
     if(this.storm)stormStep(this,dt);
     if(this.cold)this.updateIce(dt);
@@ -370,7 +386,7 @@ class World {
       if(i.type==='bird')this.rescued++;
       this.emit(i.type,i);return false
     });
-    const cleared=this.boss?!this.boss.hp:this.reef?this.pearls===3:this.timed?this.glasses===4:this.city||this.storm?this.lit===3:this.forge?this.out===this.furnaces.length:this.discs.length?this.lit===this.discs.length:this.id===4?this.rescued===3:this.gems===3;
+    const cleared=this.boss?!this.boss.hp:this.reef?this.pearls===3:this.timed?this.glasses===4:this.city||this.storm||this.wind?this.lit===3:this.forge?this.out===this.furnaces.length:this.discs.length?this.lit===this.discs.length:this.id===4?this.rescued===3:this.gems===3;
     if(!this.open&&cleared){
       this.open=true;this.emit('open',this.exit)
     }

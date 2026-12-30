@@ -250,6 +250,36 @@ const maps = [
       '.#.#.#.#.#.#.',
       'h...b...b...h'
     ],drops:{'3,0':'extra','9,0':'life','5,2':'life','7,2':'extra','2,6':'life','10,6':'power','4,8':'extra','8,8':'life'}
+  },
+  {
+    title:'Festival dos Ventos',zone:'Vale das Lanternas',wind:true,
+    intro:'Siga a mira verde. Coloque uma bomba e use E ou o botão de vento para lançá-la. Acenda três lanternas. Use bombas comuns para abrir caminho pelas caixas.',
+    grid:[
+      '......L..b..E',
+      '.#.#.#.#.#.#.',
+      '..b..d.b..b..',
+      '.#.#b#.#.#.#.',
+      '...b...b....L',
+      '.#.#.#.#.#.#.',
+      '.d..b...d.b..',
+      '.#.#.#.#.#.#.',
+      'L..b..h.b..dh'
+    ],drops:{'2,2':'extra','9,0':'life','10,2':'life','3,4':'life','7,4':'power','4,6':'power','4,3':'life','10,6':'extra','8,8':'life'}
+  },
+  {
+    title:'Dragão de Jade',zone:'Palácio das Nuvens',wind:true,
+    intro:'Lance bombas com o vento pelo lado indicado. Comece à esquerda, ataque de baixo e termine à direita. Fuja das marcas vermelhas antes da chuva de fogo.',
+    grid:[
+      '...b..d..b..E',
+      '.#.#.#.#.#.#.',
+      '..b..b.b..b..',
+      '.#.#.BBB.#.#.',
+      '.....BBB.....',
+      '.#.#.....#.#.',
+      '..b.d...d.b..',
+      '.#.#.#.#.#.#.',
+      'h..b.....b..h'
+    ],drops:{'3,0':'extra','9,0':'life','2,2':'power','10,2':'life','5,2':'life','7,2':'extra','2,6':'life','10,6':'power','3,8':'extra','9,8':'life'}
   }
 ];
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]];

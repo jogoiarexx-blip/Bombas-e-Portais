@@ -7,13 +7,13 @@ const foeRects=[
  [9,467,135,138],[161,467,145,139],[314,473,151,135],[470,474,141,135]
 ];
 function cel(c,sheet,i,x,y,w,h=w,flip=false,angle=0){
-  const rects=sheet===tecoSheet?tecoRects:sheet===reefSheet?reefRects:sheet===chronoSheet?chronoRects:sheet===lumaSheet?lumaRects:sheet===citySheet?cityRects:sheet===stormSheet?stormRects:sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
+  const rects=sheet===windSheet?windRects:sheet===tecoSheet?tecoRects:sheet===reefSheet?reefRects:sheet===chronoSheet?chronoRects:sheet===lumaSheet?lumaRects:sheet===citySheet?cityRects:sheet===stormSheet?stormRects:sheet===forgeSheet?forgeRects:sheet===snowSheet?snowRects:sheet===heroSheet?heroRects:sheet===enemySheet?foeRects:sunRects;
   let [u,v,a,b]=rects[i],k=sheet.width/620,f=Math.min(w/a,h/b);
   c.save();c.translate(x,y);if(flip)c.scale(-1,1);if(angle)c.rotate(angle);
   c.drawImage(sheet,u*k,v*k,a*k,b*k,-a*f/2,-b*f/2,a*f,b*f);
   c.restore()
 }
-function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48,75,64,90,80,106,96,139,128][id],w)}
+function stageIcon(id,w){return icon([0,10,28,16,43,32,58,48,75,64,90,80,106,96,139,128,171,160][id],w)}
 function paintHero(c,p,t){
   let x=p.x*100,y=p.y*100;
   const sheet=p.teco?tecoSheet:p.luma?lumaSheet:heroSheet;
@@ -48,6 +48,12 @@ function paintMob(c,m,t,w){
   const x=m.x*100,y=m.y*100,left=m.face===2;
   const phase=t+m.phase, frame=Math.floor(phase*(m.type==='a'?10:6))%4;
   let f=frame;
+  if(m.type==='d'){
+    const dash=Math.sin(3*t+m.phase)>.78;
+    shade(x,y,32);
+    cel(c,windSheet,dash?7:[4,5,6,5][frame],x,y-12+Math.sin(phase*8)*7,98,94,left,.085*Math.cos(phase*7));
+    return
+  }
   if(m.type==='u'){
     shade(x,y,30);aura(c,x,y,56,'#ac48ff87');
     cel(c,reefSheet,[4,5,6,5][frame],x,y-16+Math.sin(phase*6)*8,95,92,left,.09*Math.cos(phase*6));
@@ -128,7 +134,7 @@ function paintBoss(c,w,t){
   shade(600,400,124);
   if(metal) aura(c,x,352,180,b.shield?'#42fcff':'#ff852e');
   if(w.city)aura(c,x,349,164,b.hp>2?'#624ade':'#ea195f');
-  cel(c,w.reef?reefSheet:w.timed?chronoSheet:w.city?citySheet:w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(metal||w.cold||w.forge||w.storm||w.city||w.timed||w.reef?0:12)+(w.city&&b.hp<=2&&pose===0?3:pose),x,350+lunge+Math.sin(4*t)*4,280,216);
+  cel(c,w.wind?windSheet:w.reef?reefSheet:w.timed?chronoSheet:w.city?citySheet:w.storm?stormSheet:w.forge?forgeSheet:w.cold?snowSheet:metal?sunSheet:enemySheet,(w.wind||metal||w.cold||w.forge||w.storm||w.city||w.timed||w.reef?0:12)+(w.city&&b.hp<=2&&pose===0?3:pose),x,350+lunge+Math.sin(4*t)*4,280,216);
   if(b.shield){
     c.save();c.strokeStyle='#91fffc';c.lineWidth=6;c.setLineDash([33,12]);c.lineDashOffset=-t*65;
     oval(c,x,350,145,111,'#73edff38');c.stroke();c.restore()

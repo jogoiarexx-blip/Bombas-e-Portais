@@ -1,5 +1,5 @@
-BOMBAS & PORTAIS   |   v0.8.0
-Campanha solo com 16 fases e 8 chefes
+BOMBAS & PORTAIS   |   v0.9.0
+Campanha solo com 18 fases e 9 chefes
 
 COMO ABRIR
 Extraia todo o ZIP para uma pasta. Abra index.html no navegador.
@@ -27,7 +27,7 @@ O menu de som permite ligar ou desligar música e efeitos separadamente.
 PERSONAGENS
 Escolha Pipo, Luma ou Teco antes de começar uma fase. Pipo recupera a rolagem em
 3 segundos. Luma é liberada com 12 estrelas ou ao concluir a fase 13.
-Com ela, gelo, pulso elétrico, Bomba Espelho, parada do tempo e jato de água
+Com ela, gelo, pulso elétrico, Bomba Espelho, parada do tempo, jato de água e vento
 levam 25% menos tempo para recarregar. Nas fases sem recarga especial, ela carrega uma bomba extra.
 Sua rolagem leva 4 segundos para recarregar. A escolha é salva ao começar.
 
@@ -143,6 +143,35 @@ dourado para derrubar o escudo. Acerte o chefe com uma explosão e troque
 de lado para o próximo jato. Repita até acertar três golpes. Use os atalhos
 roxos para mudar de posição e saia das casas marcadas antes da onda chegar.
 
+FASE 17 · FESTIVAL DOS VENTOS
+Abra Escolher fase e selecione o Festival dos Ventos. Na posição inicial,
+você já está alinhado com a primeira lanterna. Quando as setas verdes
+aparecerem, plante uma bomba. A mira muda para dourado. Aperte E, L, X no
+controle ou o botão de vento na tela para lançar a bomba antes de ela explodir.
+É preciso ficar a 2 até 7 casas do alvo na mesma linha ou coluna, sem caixas,
+paredes ou bombas no caminho. A mira escolhe a lanterna apagada mais próxima.
+Se houver várias bombas, ela prioriza a última que tem caminho livre.
+Use bombas comuns para quebrar as caixas. Evite as arrancadas dos pássaros.
+Acenda as três lanternas e atravesse o portal no canto superior direito.
+
+FASE 18 · DRAGÃO DE JADE
+Termine a fase 17 para liberar a batalha. Lance bombas na direção da seta
+amarela. Comece na linha abaixo do centro do rosto, à esquerda do dragão.
+Para o segundo golpe, alinhe-se com o meio da cabeça, vindo de baixo.
+Termine pela direita. Saia das casas vermelhas antes da chuva de fogo.
+
+Nas fases 17 e 18 o vento recarrega em 2 segundos, ou 1,5 segundo com Luma.
+O pavio continua queimando durante o percurso. A bomba lançada explode em
+até meio segundo após parar. Mantenha distância, sobretudo se tiver bônus
+de alcance. O vento também funciona com a minibomba de Teco.
+
+CONQUISTAS
+Abra Conquistas no menu principal para consultar as oito medalhas. As fases
+e estrelas já salvas contam. Com três medalhas, equipe Flor de Ouro no mesmo
+menu. O visual muda as bombas comuns e as minibombas, sem alterar a força
+ou o alcance. A Bomba Espelho conserva a própria aparência. Para desfazer a
+troca, escolha Usar bomba clássica. O jogo salva sua escolha no navegador.
+
 AMULETOS
 Com 2, 4 e 6 estrelas, você libera uma bomba extra, mais alcance e um escudo
 que absorve um golpe, respectivamente. Com 10 estrelas, Passo ligeiro reduz a
@@ -153,7 +182,7 @@ BÔNUS E ESTRELAS
 Corações restauram vida, o ícone azul dá outra bomba simultânea e o laranja
 aumenta o alcance. A explosão também pode acender outra bomba.
 Cada fase dá uma estrela pela vitória, outra por eliminar todos os inimigos
-e outra por terminar sem sofrer dano. Tente conseguir as 48 estrelas.
+e outra por terminar sem sofrer dano. Tente conseguir as 54 estrelas.
 
 PROGRESSO
 O navegador guarda as fases liberadas, as melhores pontuações em estrelas, os tempos
@@ -161,7 +190,7 @@ e as preferências de personagem, áudio e controles quando permite armazenament
 o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
 andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
 progressos independentes. Se o navegador encontrar os dados anteriores da
-versão 0.7.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+versão 0.8.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
 os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
 uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
 

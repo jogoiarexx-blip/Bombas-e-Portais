@@ -87,6 +87,9 @@ window.addEventListener('keydown',e=>{
     else if(mode!=='boot'&&mode!=='home')home();
     return
   }
+  if(mode==='medals'&&['ArrowDown','ArrowUp'].includes(k)){
+    e.preventDefault();$('panel').querySelector('.badges').scrollBy(0,k==='ArrowDown'?64:-64);return
+  }
   if(mode!=='play'){
     if(e.key==='Enter'&&!e.repeat&&document.activeElement===document.body){
       const b=mode==='home'?$('go'):$('panel').querySelector('.primary');
@@ -158,7 +161,10 @@ function gamepad(){
     const focus=document.activeElement,index=list.indexOf(focus);
     if(d!=null&&d!==prev&&list.length){
       const delta=d<2?1:-1;
-      if(focus.tagName==='SELECT'&&d%2===0){
+      const badges=mode==='medals'&&$('panel').querySelector('.badges');
+      if(badges&&d%2===1&&(delta>0?badges.scrollTop+badges.clientHeight<badges.scrollHeight-1:badges.scrollTop>1)){
+        badges.scrollBy(0,delta*68)
+      }else if(focus.tagName==='SELECT'&&d%2===0){
         const opts=Array.from(focus.options).filter(o=>!o.disabled);
         focus.value=opts[(opts.findIndex(o=>o.selected)+delta+opts.length)%opts.length].value;focus.dispatchEvent(new Event('change'))
       }else list[index<0?(delta>0?0:list.length-1):(index+delta+list.length)%list.length].focus()
