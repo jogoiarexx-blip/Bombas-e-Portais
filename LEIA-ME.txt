@@ -1,4 +1,4 @@
-BOMBAS & PORTAIS   |   v0.9.0
+BOMBAS & PORTAIS   |   v0.10.0
 Campanha solo com 18 fases e 9 chefes
 
 COMO ABRIR
@@ -12,11 +12,35 @@ o personagem rolar e E ou L usa o especial da fase. Esc ou P pausa. Para virar n
 próxima abertura, mantenha a direção atual e aperte a da curva antes de chegar.
 A rolagem avança até duas casas e o tempo de recarga depende do personagem.
 
-No celular, toque no direcional para dar um passo ou segure para continuar.
-Use o outro polegar para colocar bombas, rolar ou ativar o especial sem parar
-de andar. No menu principal, toque no ícone de controle no alto da tela. Na
-pausa, abra Controles. Escolha analógico ou cruz, tamanho compacto, normal
-ou grande e o lado do direcional. O navegador salva as preferências.
+CONTROLES NO CELULAR
+Toque no ícone de controle no menu principal ou abra Controles na pausa.
+Toque em cada opção para mudar o ajuste. A configuração é salva no navegador.
+Restaurar padrão altera apenas os controles de toque.
+
+• Analógico e cruz — toque para dar um passo, segure para continuar e deslize
+  para fazer uma curva. Leve o polegar ao centro ou solte para parar.
+• Flutuante — toque fora da arena, do lado escolhido para o direcional, e
+  arraste. Se o celular estiver em pé, comece abaixo do tabuleiro. O centro
+  acompanha o polegar em movimentos longos. Solte e toque de novo para mudar
+  a origem. Para voltar ao analógico fixo, toque de novo em Direcional.
+• Sensibilidade — Alta exige menos deslocamento. Se o personagem sair do
+  lugar sem querer, escolha Normal ou Baixa.
+• Ajuda nas curvas — ao esbarrar numa parede na diagonal, o jogo considera
+  a segunda direção do polegar. Também aceita pequenas antecipações e atrasos
+  nas esquinas. Desligue a ajuda se quiser escolher cada mudança de direção.
+• Ajuste o tamanho, a altura e o lado do direcional. Os botões de ação
+  ficam no lado oposto. Em celulares, girar a tela durante a partida pausa o jogo.
+
+Use o segundo polegar para colocar bombas, rolar ou ativar o especial enquanto
+anda. Os anéis indicam a recarga. Um toque na bomba durante a rolagem tenta
+colocá-la ao final do movimento se houver espaço e uma bomba disponível.
+
+TREINO LIVRE
+No menu principal, abra Controles e escolha Treino livre. Pratique sem inimigos
+ou perda de vidas. Use o botão de raio para acender três torres na mesma linha
+ou coluna que o personagem, depois entre no portal. Pause para ajustar os
+controles, reiniciar o treino ou sair. O treino não altera estrelas, tempos
+nem medalhas da campanha.
 
 Se o navegador reconhecer um controle de mapeamento padrão, pressione um botão
 para ativá-lo. Mova com o analógico esquerdo ou a cruz. A confirma e coloca a
@@ -190,7 +214,7 @@ e as preferências de personagem, áudio e controles quando permite armazenament
 o mesmo arquivo no mesmo navegador e mantenha os dados do site. As partidas em
 andamento recomeçam ao fechar a página. A versão portátil e o ZIP podem ter
 progressos independentes. Se o navegador encontrar os dados anteriores da
-versão 0.8.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
+versão 0.9.0, o jogo preserva as estrelas e os tempos. O navegador pode separar
 os arquivos locais pelo caminho. Para aproveitar o salvamento anterior, guarde
 uma cópia do jogo antigo e use a mesma pasta e o mesmo nome de arquivo.
 

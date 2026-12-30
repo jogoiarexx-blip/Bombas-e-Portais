@@ -1,7 +1,7 @@
 'use strict';
 class World {
-  constructor(id, emit) {
-    this.id=id; this.map=maps[id];this.emit=emit;
+  constructor(id, emit, practice=false) {
+    this.id=id; this.practice=practice;this.map=practice?practiceMap:maps[id];this.emit=emit;
     this.player={x:0,y:0,face:1,hp:3,inv:0,roll:0,cool:0,reach:2,max:1,stride:0,still:0,plant:0,hit:0,rolling:0};
     this.time=0;this.wounds=0;this.gems=0;this.open=false;this.done=false;
     this.wind=!!this.map.wind;this.lamps=[];
@@ -78,7 +78,7 @@ class World {
     p.plant=.24;this.bombs.push({...t,mini,ttl:mini?1.6:2.1,reach:mini?1:p.reach,moveIn:.35});
     this.emit(mini?'mini':'place',t)
   }
-  cooldown(seconds){this.recharge=seconds*(this.player.luma?.75:1)}
+  cooldown(seconds){this.rechargeMax=this.recharge=seconds*(this.player.luma?.75:1)}
   special(){
     if(this.wind)return launchWind(this);
     if(this.reef)return waterJet(this);
@@ -136,11 +136,12 @@ class World {
       else return
     }
     if(!p.target&&!this.stepTo(p,d??p.face))return;
-    p.cool=(p.swift?1.8:3)*(p.luma?4/3:p.teco?7/6:1);p.roll=2;p.rolling=0;p.inv=Math.max(p.inv,.31);this.emit('dash',tiles(p))
+    p.coolMax=p.cool=(p.swift?1.8:3)*(p.luma?4/3:p.teco?7/6:1);p.roll=2;p.rolling=0;p.inv=Math.max(p.inv,.31);this.emit('dash',tiles(p))
   }
   damage(){
     const p=this.player;
     if(p.inv>0)return;
+    if(this.practice){p.inv=1;this.emit('guard',tiles(p));return}
     if(p.guard){p.guard=false;p.inv=1.8;this.emit('guard',tiles(p));return}
     p.hp--;p.hit=.35;this.wounds++;p.inv=2;this.emit('hurt',tiles(p));
     if(p.hp<=0){this.done=true;this.emit('lost',tiles(p))}
@@ -391,7 +392,7 @@ class World {
       this.open=true;this.emit('open',this.exit)
     }
     if(this.open&&distance(p,this.exit)<.31){
-      this.done=true;this.emit('won',this.exit)
+      this.done=true;this.emit(this.practice?'trained':'won',this.exit)
     }
   }
 }

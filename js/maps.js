@@ -289,3 +289,18 @@ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const tiles=(p)=>({x:Math.round(p.x),y:Math.round(p.y)});
 const inside=(x,y)=>x>=0 && x<W && y>=0 && y<H;
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0');
+
+// Separate from the campaign, so practice never grants stars, medals or records.
+const practiceMap={
+  title:'Treino livre',drops:{},grid:[
+    '......T.....E',
+    '.#.#.#.#.#.#.',
+    '..b.......b..',
+    '.#.#.#.#.#.#.',
+    'T.....b.....T',
+    '.#.#.#.#.#.#.',
+    '....b...b....',
+    '.#.#.#.#.#.#.',
+    '.............'
+  ]
+};

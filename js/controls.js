@@ -7,40 +7,35 @@ const held=[],pending=new Map();
 let stickId=null,stickDir=null,padDir=null,queuedDir=null,padButtons=[],padActive=false;
 const direction=()=>stickDir??padDir??moves[held.at(-1)];
 function clearKeys(){
-  held.length=0;pending.clear();queuedDir=stickId=stickDir=padDir=null;
-  paintStick(null);
+  held.length=0;pending.clear();queuedDir=padDir=null;
+  releaseStick();padAlt=null;
   for(const el of document.querySelectorAll('#buttons .pressed'))el.classList.remove('pressed')
 }
-function applyLayout(){
-  const el=$('mobile');
-  el.classList.toggle('mirror',!!save.mirror);
-  el.classList.toggle('digital',!!save.digital);
-  el.dataset.size=['compact','normal','large'][save.size]||'normal'
-}
-function controls(){
-  dialog('controls','<small>Preferências</small><h1>Controles</h1>'+
-    '<div class="bindings"><span>Mover</span><b>WASD ou setas</b><span>Bomba</span><b>Espaço ou J</b><span>Rolar</span><b>Shift ou K</b><span>Especial</span><b>E ou L</b><span>Pausa</span><b>Esc ou P</b></div>'+
-    '<p class="padnote">No controle, use o analógico esquerdo ou a cruz. A coloca a bomba, B rola, X usa o especial e Start pausa.</p>'+
-    '<small>Tela de toque</small>'+button('digital','Direcional · '+(save.digital?'Cruz':'Analógico'))+
-    button('size','Tamanho · '+['Compacto','Normal','Grande'][save.size])+
-    button('mirror','Direcional à '+(save.mirror?'direita':'esquerda'))+
-    button(world?'pause':'home','Voltar',true))
-}
-function pressDir(dir){
-  if(dir!=null)queuedDir={dir,until:world.time+.24}
+function pressDir(dir,source="keys"){
+  if(dir!=null)queuedDir={dir,source,until:world.time+.24}
 }
 function useAction(id,buffer=true){
   if(mode!=='play'||$(id).hidden)return;
   const p=world.player,el=$(id);
-  // Somente o fim da recarga aceita antecipação. Nunca repete ao segurar.
+  // Guarda um toque perto do fim da recarga ou durante a rolagem.
   const wait=id==='plant'?(p.roll?p.roll*.1:!world.canPlant()?Math.min(...world.bombs.filter(b=>!b.echo).map(b=>b.ttl)):0):
     id==='roll'?p.cool:world.recharge;
   if(wait>0){
-    if(buffer&&wait<=.18)pending.set(id,world.time+.2);
+    if(buffer&&(wait<=.18||id==='plant'&&p.roll)){
+      pending.set(id,world.time+((p.roll&&id==='plant') ? .24 : .2))
+    }
     return
   }
+  if(id==='plant'){
+    const cell=tiles(p);
+    // A second tap while leaving a planted bomb belongs to the next free tile.
+    if(world.bombAt(cell.x,cell.y)&&p.target&&!same(p.target,cell)){
+      if(buffer)pending.set(id,world.time+.14);
+      return
+    }
+    world.place()
+  }
   pending.delete(id);
-  if(id==='plant')world.place();
   if(id==='ice')world.special();
   if(id==='roll'){
     world.dash(direction()??queuedDir?.dir);
@@ -49,6 +44,15 @@ function useAction(id,buffer=true){
   el.classList.add('pressed');
   clearTimeout(el.flashTimer);el.flashTimer=setTimeout(()=>el.classList.remove('pressed'),120)
 }
+// Only apply steering assistance on an open, unthreatened cell.
+function safeStep(x,y){
+  const cell={x,y},near=t=>same(t,cell);
+  if(!world.free(x,y)||world.pads.some(near)||world.fire.some(near))return false;
+  if(world.boss&&(world.boss.active>0||world.boss.warning>0)&&world.boss.areas.some(near))return false;
+  if(world.vents.some(v=>near(v)&&v.heat>4.35))return false;
+  if(world.mobs.some(m=>!m.frozen&&(distance(m,cell)<.85||m.target&&near(m.target))))return false;
+  return !world.bombs.some(b=>b.ttl<.8&&world.rays(b).some(near))
+}
 function stepInput(){
   for(const [id,until] of pending){
     if(until<world.time)pending.delete(id);else useAction(id,false)
@@ -56,22 +60,27 @@ function stepInput(){
   const p=world.player;
   if(queuedDir?.until<world.time)queuedDir=null;
   let d=queuedDir?.dir??direction();
+  const manual=stickDir??padDir;
+  const assist=save.assist&&manual!=null&&manual===d;
   if(!p.roll&&p.target&&d===(p.face+2)%4){
     world.reverse(d);queuedDir=null
+  }else if(assist&&!p.roll&&p.target&&p.face%2!==d%2){
+    // If the thumb just missed an opening, walk back through the same lane.
+    const x=p.target.x-dirs[p.face][0],y=p.target.y-dirs[p.face][1];
+    const [dx,dy]=dirs[d];
+    if(distance(p,{x,y})<=.34&&!world.free(p.target.x+dx,p.target.y+dy)
+      &&safeStep(x,y)&&safeStep(x+dx,y+dy))world.reverse((p.face+2)%4)
   }
   if(!p.target){
     queuedDir=null;
-    // Se as duas setas estão pressionadas, mantenha o corredor até a curva.
     if(d!=null&&!world.free(p.x+dirs[d][0],p.y+dirs[d][1])){
       const alt=held.slice().reverse().map(k=>moves[k]).find(v=>v%2!==d%2&&world.free(p.x+dirs[v][0],p.y+dirs[v][1]));
       if(alt!=null)d=alt;
-      else if((stickDir===d||padDir===d)&&p.still<.001&&p.stride>0&&d%2!==p.face%2){
-        // No analógico só dá para apontar para uma direção por vez.
-        // Permita antecipar uma curva por uma casa, sem dirigir para o fogo.
+      else if(assist){
+        const side=stickDir!=null?stickAlt:padAlt;
         const x=p.x+dirs[p.face][0],y=p.y+dirs[p.face][1];
-        const safe=world.free(x,y)&&!world.fire.some(a=>a.x===x&&a.y===y)&&
-          !world.pads.some(a=>a.x===x&&a.y===y)&&!world.bombs.some(b=>world.rays(b).some(a=>a.x===x&&a.y===y));
-        if(safe&&world.free(x+dirs[d][0],y+dirs[d][1]))d=p.face
+        if(p.still<.001&&p.stride>0&&d%2!==p.face%2&&safeStep(x,y)&&safeStep(x+dirs[d][0],y+dirs[d][1]))d=p.face;
+        else if(side!=null&&safeStep(p.x+dirs[side][0],p.y+dirs[side][1]))d=side
       }
     }
   }
@@ -82,7 +91,7 @@ window.addEventListener('keydown',e=>{
   const k=e.code;
   if(k==='Escape'||k==='KeyP'){
     if(e.repeat)return;
-    if(mode==='play')pause();else if(mode==='pause')act('resume');
+    if(mode==='commands')controls();else if(mode==='play')pause();else if(mode==='pause')act('resume');
     else if(['help','settings','controls'].includes(mode))act(world?'pause':'home');
     else if(mode!=='boot'&&mode!=='home')home();
     return
@@ -110,32 +119,6 @@ function axis(x,y,prev,dead){
   const horiz=prev==null?ax>ay:prev%2===0?ax*1.32>ay:ax>ay*1.32;
   return horiz?(x>0?0:2):(y>0?1:3)
 }
-function paintStick(dir){
-  const pad=$('pad'),v=dirs[dir]||[0,0];
-  pad.dataset.dir=dir??'';
-  $('knob').style.transform='translate('+v[0]*55+'%,'+v[1]*55+'%)'
-}
-function stick(e){
-  if(e.pointerId!==stickId||mode!=='play')return;
-  const r=$('pad').getBoundingClientRect();
-  const d=axis((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5,stickDir,save.digital?.085:.105);
-  if(d===stickDir)return;
-  if(d===null)queuedDir=null;else pressDir(d);
-  stickDir=d;paintStick(d)
-}
-$('pad').onpointerdown=e=>{
-  if(mode!=='play'||stickId!==null)return;
-  e.preventDefault();stickId=e.pointerId;e.currentTarget.setPointerCapture(stickId);stick(e)
-};
-$('pad').onpointermove=stick;
-$('pad').onpointerup=$('pad').onpointercancel=$('pad').onlostpointercapture=e=>{
-  if(e.pointerId!==stickId)return;
-  if(e.type==='pointercancel')queuedDir=null;
-  stickId=stickDir=null;paintStick(null)
-};
-for(const id of ['plant','roll','ice'])$(id).onpointerdown=e=>{
-  e.preventDefault();if(mode==='play')useAction(id)
-};
 function gamepad(){
   if(!padActive||mode==='boot')return;
   let gp;
@@ -145,8 +128,10 @@ function gamepad(){
   const on=gp.buttons.map(b=>b.pressed),edge=i=>on[i]&&!padButtons[i];
   const prev=padDir,d=on[15]?0:on[13]?1:on[14]?2:on[12]?3:axis(gp.axes[0]||0,gp.axes[1]||0,prev,.42);
   padDir=d;
+  padAlt=secondary(gp.axes[0]||0,gp.axes[1]||0,d);
+  if(on[12]||on[13]||on[14]||on[15])padAlt=null;
   if(mode==='play'){
-    if(d!==prev)pressDir(d);
+    if(d!==prev)pressDir(d,'gamepad');
     if(edge(9))pause();
     else{
       if(edge(0))useAction('plant');
@@ -155,7 +140,7 @@ function gamepad(){
     }
   }else if(mode==='pause'&&edge(9))act('resume');
   else if(edge(1)&&mode!=='home'){
-    act(mode==='pause'?'resume':world&&['help','settings','controls'].includes(mode)?'pause':'home')
+    act(mode==='commands'?'controls':mode==='pause'?'resume':world&&['help','settings','controls'].includes(mode)?'pause':'home')
   }else{
     const list=Array.from(document.querySelectorAll(mode==='home'?'nav button,#tools button:not([hidden])':'#panel button:enabled,#panel select'));
     const focus=document.activeElement,index=list.indexOf(focus);
